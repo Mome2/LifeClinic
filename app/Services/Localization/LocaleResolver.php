@@ -14,7 +14,6 @@ class LocaleResolver
     {
         $defaultLocale = config('app.locale');
         $supported = $this->localeManager->supportedLocales();
-
         // Authenticated users: saved preference first.
         if ($user = $request->user()) {
             $preferredLocale = $user->preferences?->locale;
@@ -25,8 +24,11 @@ class LocaleResolver
             ) {
                 return $preferredLocale;
             }
+            $urlLocale = $request->route('locale');
 
-            return $defaultLocale;
+            return $urlLocale && $this->localeManager->isSupported($urlLocale)
+                ? $urlLocale
+                : $defaultLocale;
         }
 
         // Guests: URL prefix first.

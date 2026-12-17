@@ -146,12 +146,20 @@
                     {{ __('public.footer.privacy_policy') }}
                 </a>
             </div>
-
-            <a href="{{ route('localized.login', ['locale' => $currentLocale]) }}"
-                class="underline-offset-4 transition-colors hover:text-white hover:underline">
-                {{ __('public.nav.employee_login') }}
-                {{ app()->isLocale('ar') ? '←' : '→' }}
-            </a>
+            @guest
+                <a href="{{ route('localized.login', ['locale' => $currentLocale]) }}"
+                    class="underline-offset-4 transition-colors hover:text-white hover:underline">
+                    {{ __('public.nav.employee_login') }}
+                    {{ app()->isLocale('ar') ? '←' : '→' }}
+                </a>
+            @endguest
+            @auth
+                <a href="{{ route('localized.dashboard', ['locale' => $currentLocale]) }}"
+                    class="underline-offset-4 transition-colors hover:text-white hover:underline">
+                    {{ __('public.footer.dashboard') }}
+                    {{ app()->isLocale('ar') ? '←' : '→' }}
+                </a>
+            @endauth
         </div>
 
     </div>

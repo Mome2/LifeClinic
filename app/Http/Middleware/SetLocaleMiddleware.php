@@ -22,6 +22,15 @@ class SetLocaleMiddleware
 
         $this->localeManager->set($locale);
 
+        $urlLocale = $request->route('locale');
+
+        if ($request->isMethod('GET') && $urlLocale && $urlLocale !== $locale) {
+            $url = "/{$locale}/" . implode('/', array_slice($request->segments(), 1));
+            $query = $request->getQueryString();
+
+            return redirect($query ? "{$url}?{$query}" : $url);
+        }
+
         return $next($request);
     }
 }
