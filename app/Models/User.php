@@ -78,4 +78,14 @@ class User extends Authenticatable
     {
         return $this->role->label();
     }
+
+    public function deactivate(): bool
+    {
+        return $this->update(['is_active' => false]);
+    }
+
+    public function activate(): bool
+    {
+        return $this->update(['is_active' => true]);
+    }
 }

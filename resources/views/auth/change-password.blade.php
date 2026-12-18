@@ -13,7 +13,7 @@
 
                     {{-- Brand + locale switcher in the same row --}}
                     <div class="relative z-20 mb-8 flex items-center justify-between gap-3">
-                        <a href="{{ route('localized.home', ['locale' => app()->getLocale()]) }}">
+                        <a href="{{ route('localized.dashboard', ['locale' => app()->getLocale()]) }}">
                             <div class="flex items-center gap-3">
                                 <img src="{{ asset('lifeclinic-logo.svg') }}" alt="Life Clinic"
                                     class="h-14 w-14 object-contain">
@@ -21,7 +21,6 @@
                                 <span class="text-2xl font-bold text-gray-900">{{ __('public.brand') }}</span>
                             </div>
                         </a>
-                        <x-locale-switcher />
                     </div>
 
                     <div>
@@ -98,6 +97,9 @@
                                         class="absolute end-0 top-3 text-sm text-gray-600 hover:text-gray-900 focus:outline-none">
                                         <span id="toggleText3">{{ __('auth.show') }}</span>
                                     </button>
+                                    @error('password')
+                                        <p class="mt-1 text-base text-red-600">{{ $message }}</p>
+                                    @enderror
                                 </div>
 
                                 {{-- Submit --}}

@@ -24,7 +24,7 @@ class LocaleResolver
             ) {
                 return $preferredLocale;
             }
-            $urlLocale = $request->route('locale');
+            $urlLocale = $request->route('locale') ?? $this->refererLocale($request);
 
             return $urlLocale && $this->localeManager->isSupported($urlLocale)
                 ? $urlLocale
@@ -67,5 +67,22 @@ class LocaleResolver
 
         // Application default.
         return $defaultLocale;
+    }
+
+    private function refererLocale(Request $request): ?string
+    {
+        if (! $request->hasHeader('X-Livewire')) {
+            return null;
+        }
+
+        $referer = parse_url((string) $request->headers->get('referer'));
+
+        if (($referer['host'] ?? null) !== $request->getHost()) {
+            return null;
+        }
+
+        $segment = explode('/', trim($referer['path'] ?? '', '/'))[0] ?? null;
+
+        return $segment && $this->localeManager->isSupported($segment) ? $segment : null;
     }
 }

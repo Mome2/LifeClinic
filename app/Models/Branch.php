@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Auth;
 
@@ -46,6 +47,11 @@ class Branch extends Model
         });
     }
 
+    public function deletedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'deleted_by');
+    }
+
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true)->orderBy('sort_order');
@@ -71,5 +77,15 @@ class Branch extends Model
         $locale = app()->isLocale('ar') ? 'ar' : 'en';
 
         return $this->getAttribute("{$field}_{$locale}");
+    }
+
+    public function deactivate(): bool
+    {
+        return $this->update(['is_active' => false]);
+    }
+
+    public function activate(): bool
+    {
+        return $this->update(['is_active' => true]);
     }
 }

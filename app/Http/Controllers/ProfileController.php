@@ -14,6 +14,6 @@ class ProfileController extends Controller
             'password' => Hash::make($request->password)
         ]);
 
-        return redirect()->route('dashboard')->with('success', __('auth.password_changed_successfully'));
+        return redirect()->route('localized.dashboard', [$request->route('locale') ?? app()->getLocale()])->with('success', __('auth.password_changed_successfully'));
     }
 }

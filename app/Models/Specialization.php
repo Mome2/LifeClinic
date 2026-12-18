@@ -49,8 +49,8 @@ class Specialization extends Model
             }
         });
 
-        static::restoring(function (Branch $branch) {
-            $branch->deleted_by = null;
+        static::restoring(function (Specialization $specialization): void {
+            $specialization->deleted_by = null;
         });
     }
 
@@ -75,6 +75,16 @@ class Specialization extends Model
             ->withTimestamps();
     }
 
+    public function scopeSearch($query, $search)
+    {
+        return $query->where(function ($q) use ($search) {
+            $q->where('name_ar', 'like', "%{$search}%")
+                ->orWhere('name_en', 'like', "%{$search}%")
+                ->orWhere('description_ar', 'like', "%{$search}%")
+                ->orWhere('description_en', 'like', "%{$search}%");
+        });
+    }
+
     public function getLocalizedNameAttribute(): string
     {
         return (string) $this->localized('name');
@@ -90,5 +100,15 @@ class Specialization extends Model
         $locale = app()->isLocale('ar') ? 'ar' : 'en';
 
         return $this->getAttribute("{$field}_{$locale}");
+    }
+
+    public function deactivate(): bool
+    {
+        return $this->update(['is_active' => false]);
+    }
+
+    public function activate(): bool
+    {
+        return $this->update(['is_active' => true]);
     }
 }

@@ -4,9 +4,12 @@ namespace App\Enums;
 
 enum UserRole: string
 {
+    case SUPER_ADMIN = 'super_admin';
     case ADMIN = 'admin';
     case DOCTOR = 'doctor';
     case STAFF = 'staff';
+    case Receptionist = 'receptionist';
+    case Accountant = 'accountant';
 
     /**
      * Get translated label
