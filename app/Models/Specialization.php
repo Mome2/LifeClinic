@@ -33,9 +33,9 @@ class Specialization extends Model
     {
         return [
             'is_active' => 'boolean',
-            'created_at' => 'datetime',
-            'updated_at' => 'datetime',
-            'deleted_at' => 'datetime',
+            'created_at' => 'datetime:Y-m-d h:i A',
+            'updated_at' => 'datetime:Y-m-d h:i A',
+            'deleted_at' => 'datetime:Y-m-d h:i A',
         ];
     }
 

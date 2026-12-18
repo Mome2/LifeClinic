@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Public\GET;
 
+use App\Http\Controllers\Controller;
 use App\Models\Specialization;
 
-class HomePageController extends Controller
+class TermsPageController extends Controller
 {
     /**
      * Handle the incoming request.

@@ -37,17 +37,17 @@ class LocaleResolver
             return $urlLocale;
         }
 
-        // Cookie preference.
-        $cookieLocale = $request->cookie(config('localization.cookie.name'));
-
-        if ($cookieLocale && $this->localeManager->isSupported($cookieLocale)) {
-            return $cookieLocale;
-        }
-
         $sessionLocale = $request->session()->get('locale');
 
         if ($sessionLocale && $this->localeManager->isSupported($sessionLocale)) {
             return $sessionLocale;
+        }
+
+        // Cookie preference.
+        $cookieLocale = $request->cookie('lifeclinic_locale');
+
+        if ($cookieLocale && $this->localeManager->isSupported($cookieLocale)) {
+            return $cookieLocale;
         }
 
         // Browser language.

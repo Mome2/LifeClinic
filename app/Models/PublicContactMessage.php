@@ -8,4 +8,4 @@ use Illuminate\Database\Eloquent\Model;
 
 #[Fillable(['name', 'phone', 'message'])]
 #[Table('contact_messages')]
-class ContactMessage extends Model {}
+class PublicContactMessage extends Model {}

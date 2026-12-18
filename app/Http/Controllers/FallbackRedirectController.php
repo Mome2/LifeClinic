@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\Localization\LocaleResolver;
 use Illuminate\Http\Request;
 
-class LocaleRedirectController extends Controller
+class FallbackRedirectController extends Controller
 {
     /**
      * Handle the incoming request.

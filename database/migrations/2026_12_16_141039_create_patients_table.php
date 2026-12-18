@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::create('patients', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 150);
+            $table->string('name_ar', 150);
+            $table->string('name_en', 150);
             $table->string('phone', 20);
             $table->string('phone_2', 20)->nullable();
             $table->enum('gender', ['male', 'female']);
@@ -20,8 +21,6 @@ return new class extends Migration
             $table->string('city', 100)->nullable();
             $table->string('emergency_contact_name', 150)->nullable();
             $table->string('emergency_contact_phone', 20)->nullable();
-            $table->text('medical_history')->nullable();
-            $table->text('notes')->nullable();
             $table->boolean('is_active')->default(1);
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
@@ -29,8 +28,9 @@ return new class extends Migration
             $table->softDeletesTz();
             $table->foreignId('deleted_by')->nullable()->constrained('users');
 
+            $table->index('name_ar');
+            $table->index('name_en');
             $table->index('phone');
-            $table->index('name');
             $table->index('is_active');
             $table->index('created_at');
         });

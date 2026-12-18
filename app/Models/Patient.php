@@ -6,12 +6,14 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Auth;
 
 #[Table('patients')]
-#[Fillable(['name', 'phone', 'phone_2', 'gender', 'date_of_birth', 'national_id', 'address', 'city', 'emergency_contact_name', 'emergency_contact_phone', 'medical_history', 'notes', 'is_active'])]
+#[Fillable(['name_ar', 'name_en', 'phone', 'phone_2', 'gender', 'date_of_birth', 'national_id', 'address', 'city', 'emergency_contact_name', 'emergency_contact_phone', 'is_active'])]
 class Patient extends Model
 {
+    use SoftDeletes;
     protected static function booted(): void
     {
         static::deleting(function (Patient $patient) {
@@ -24,6 +26,15 @@ class Patient extends Model
         static::restoring(function (Patient $patient) {
             $patient->deleted_by = null;
         });
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'created_at' => 'datetime:Y-m-d h:i A',
+            'updated_at' => 'datetime:Y-m-d h:i A',
+            'deleted_at' => 'datetime:Y-m-d h:i A',
+        ];
     }
 
     public function deletedBy(): BelongsTo
@@ -44,7 +55,8 @@ class Patient extends Model
     public function scopeSearch($query, $search)
     {
         return $query->where(function ($q) use ($search) {
-            $q->where('name', 'like', "%{$search}%")
+            $q->where('name_ar', 'like', "%{$search}%")
+                ->orWhere('name_en', 'like', "%{$search}%")
                 ->orWhere('phone', 'like', "%{$search}%")
                 ->orWhere('national_id', 'like', "%{$search}%");
         });
@@ -68,6 +80,18 @@ class Patient extends Model
         return $this->phone_2
             ? "{$this->phone} - {$this->phone_2}"
             : $this->phone;
+    }
+
+    public function getLocalizedNameAttribute(): string
+    {
+        return (string) $this->localized('name');
+    }
+
+    private function localized(string $field): ?string
+    {
+        $locale = app()->isLocale('ar') ? 'ar' : 'en';
+
+        return $this->getAttribute("{$field}_{$locale}");
     }
 
     public function deactivate(): bool

@@ -1,15 +1,16 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Public\POST;
 
-use App\Models\ContactMessage;
+use App\Http\Controllers\Controller;
+use App\Models\PublicContactMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 
-class ContactMessageController extends Controller
+class PublicContactMessageController extends Controller
 {
-    public function store(Request $request): RedirectResponse
+    public function __invoke(Request $request): RedirectResponse
     {
         $key = 'contact:' . $request->ip();
 
@@ -27,7 +28,7 @@ class ContactMessageController extends Controller
             'message' => ['required', 'string', 'max:2000'],
         ]);
 
-        ContactMessage::create($data);
+        PublicContactMessage::create($data);
         RateLimiter::hit($key, 8 * 60 * 60); // seconds
 
         return back()->with('contact_sent', true)->withFragment('contact-form');

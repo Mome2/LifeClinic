@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\FixAuthURLsMiddleware;
 use App\Http\Middleware\SetLocaleMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -8,7 +9,7 @@ use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        web: __DIR__ . '/../routes/localizing.php',
+        web: __DIR__ . '/../routes/web.php',
         commands: __DIR__ . '/../routes/console.php',
         health: '/up',
     )
@@ -16,16 +17,20 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->appendToGroup('web', [SetLocaleMiddleware::class]);
 
         $middleware->redirectGuestsTo(
-            fn(Request $request) => route('localized.login', [
+            fn(Request $request) => route('login', [
                 'locale' => $request->route('locale') ?? app()->getLocale(),
             ])
         );
 
         $middleware->redirectUsersTo(
-            fn(Request $request) => route('localized.home', [
+            fn(Request $request) => route('app', [
                 'locale' => $request->route('locale') ?? app()->getLocale(),
             ])
         );
+
+        $middleware->alias([
+            'FixAuthURLs' => FixAuthURLsMiddleware::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

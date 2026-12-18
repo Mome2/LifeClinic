@@ -1,13 +1,14 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Auth;
 
-use App\Http\Requests\ChangePasswordPOSTRequest;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\ChangePasswordPOST;
 use Illuminate\Support\Facades\Hash;
 
-class ProfileController extends Controller
+class PasswordChangeController extends Controller
 {
-    public function UpdatePassword(ChangePasswordPOSTRequest $request)
+    public function __invoke(ChangePasswordPOST $request)
     {
         // Update password
         $request->user()->update([

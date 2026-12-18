@@ -7,7 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 
 
-class ChangePasswordPOSTRequest extends FormRequest
+class ChangePasswordPOST extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.

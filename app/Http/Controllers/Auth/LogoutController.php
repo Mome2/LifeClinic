@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Auth;
 
-use App\Http\Requests\LogoutPOSTRequest;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\LogoutPOST;
 use Illuminate\Support\Facades\Auth;
 
 
@@ -11,7 +12,7 @@ class LogoutController extends Controller
     /**
      * Handle the incoming request.
      */
-    public function __invoke(LogoutPOSTRequest $request)
+    public function __invoke(LogoutPOST $request)
     {
         $locale = app()->getLocale();
 

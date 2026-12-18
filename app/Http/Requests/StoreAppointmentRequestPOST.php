@@ -6,7 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
-class StoreAppointmentRequest extends FormRequest
+class StoreAppointmentRequestPOST extends FormRequest
 {
     public function authorize(): bool
     {
@@ -20,7 +20,6 @@ class StoreAppointmentRequest extends FormRequest
             'phone' => ['required', 'string', 'max:25', 'regex:/^[0-9+()\s-]{8,25}$/'],
             'service' => ['required', 'string', Rule::in(array_keys(config('clinic.services')))],
             'preferred_date' => ['required', 'date', 'after_or_equal:today'],
-            'preferred_time' => ['required', 'date_format:H:i'],
             'message' => ['nullable', 'string', 'max:1000'],
         ];
     }
@@ -37,10 +36,6 @@ class StoreAppointmentRequest extends FormRequest
 
             if ($date && $date->isFriday()) {
                 $validator->errors()->add('preferred_date', __('public.booking.closed_day'));
-            }
-
-            if (is_string($time) && ($time < '16:00' || $time > '22:00')) {
-                $validator->errors()->add('preferred_time', __('public.booking.hours_error'));
             }
         }];
     }

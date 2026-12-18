@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Auth;
 
-use App\Http\Requests\LoginPOSTRequest;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\LoginPOST;
 use Illuminate\Support\Facades\Auth;
 
 
@@ -11,7 +12,7 @@ class LoginController extends Controller
     /**
      * Handle the incoming request.
      */
-    public function __invoke(LoginPOSTRequest $request)
+    public function __invoke(LoginPOST $request)
     {
         if (Auth::attempt(
             $request->only('username', 'password'),

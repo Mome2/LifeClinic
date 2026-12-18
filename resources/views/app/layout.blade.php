@@ -12,7 +12,7 @@
 
     <body class="min-h-screen bg-slate-50 text-[15px] leading-7 text-[#17283a] antialiased">
         {{-- Step 2: header (logo, nav, user, tabs) goes here --}}
-
+        @include('app.partials.header')
         <main>
             {{ $slot }}
         </main>

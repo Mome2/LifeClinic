@@ -1,19 +1,20 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Localization;
 
-use App\Http\Requests\SwitchLocaleRequest;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\SwitchLocalePOST;
 use App\Services\Localization\LocaleSwitcher;
 use App\Services\Localization\LocaleUrlGenerator;
 
-class LocaleSwitchController extends Controller
+class LocaleSwitchingController extends Controller
 {
     public function __construct(
         protected LocaleSwitcher $localeSwitcher,
         protected LocaleUrlGenerator $urlGenerator
     ) {}
 
-    public function __invoke(SwitchLocaleRequest $request)
+    public function __invoke(SwitchLocalePOST $request)
     {
         $locale = $request->validated('locale');
 

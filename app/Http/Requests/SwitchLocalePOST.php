@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use App\Services\Localization\LocaleManager;
 
-class SwitchLocaleRequest extends FormRequest
+class SwitchLocalePOST extends FormRequest
 {
     public function authorize(): bool
     {

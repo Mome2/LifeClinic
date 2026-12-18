@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Public\GET;
 
+use App\Http\Controllers\Controller;
 use App\Models\Branch;
 
 class ContactPageController extends Controller

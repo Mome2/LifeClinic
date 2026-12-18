@@ -4,15 +4,16 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
 
-class LoginPOSTRequest extends FormRequest
+class LogoutPOST extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return true;
+        return Auth::check();
     }
 
     /**
@@ -22,10 +23,6 @@ class LoginPOSTRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            'username' => ['required', 'string', 'max:20'],
-            'password' => ['required', 'string'],
-            'remember' => ['nullable', 'boolean'],
-        ];
+        return [];
     }
 }
