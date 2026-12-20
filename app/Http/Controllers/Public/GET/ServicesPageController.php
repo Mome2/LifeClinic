@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers\Public\GET;
 
+use App\Models\Service;
+use App\Models\ServicePackage;
 use App\Http\Controllers\Controller;
-use App\Models\Specialization;
 
 class ServicesPageController extends Controller
 {
@@ -12,8 +13,21 @@ class ServicesPageController extends Controller
      */
     public function __invoke()
     {
-        return view('public.home', [
-            'Specializations' => Specialization::count(),
-        ]);
+        $services = Service::query()
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $packages = ServicePackage::query()
+            ->where('is_active', true)
+            ->whereHas('service', function ($query) {
+                $query->where('is_active', true);
+            })
+            ->with('service')
+            ->orderBy('id')
+            ->get();
+
+        return view('public.services', compact('services', 'packages'));
     }
 }

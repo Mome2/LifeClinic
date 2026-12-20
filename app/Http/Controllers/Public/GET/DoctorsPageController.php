@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Public\GET;
 
+use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
-use App\Models\Specialization;
+use App\Models\User;
+use Illuminate\Database\Query\JoinClause;
 
 class DoctorsPageController extends Controller
 {
@@ -12,8 +14,22 @@ class DoctorsPageController extends Controller
      */
     public function __invoke()
     {
-        return view('public.home', [
-            'Specializations' => Specialization::count(),
-        ]);
+        $doctors = User::query()
+            ->where('users.role', UserRole::DOCTOR->value)
+            ->where('users.is_active', true)
+            ->leftJoin('user_preferences', function (JoinClause $join) {
+                $join->on('user_preferences.user_id', '=', 'users.id')
+                    ->whereNull('user_preferences.deleted_at');
+            })
+            ->select('users.*')
+            ->with([
+                'preferences',
+                'specializations' => fn($query) => $query->active(),
+            ])
+            ->orderByRaw('COALESCE(user_preferences.doctors_sort_order, 65535)')
+            ->orderBy('users.id')
+            ->get();
+
+        return view('public.doctors', compact('doctors'));
     }
 }

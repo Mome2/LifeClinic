@@ -3,120 +3,145 @@
 @section('title', __('public.nav.contact') . ' — ' . __('public.brand.name'))
 
 @section('content')
+
+    {{-- Page Header --}}
     <section class="bg-[#102741] py-14 text-white">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <span class="text-xs font-bold uppercase tracking-wider text-teal-300">{{ __('public.contact.eyebrow') }}</span>
-            <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">{{ __('public.contact.title') }}</h1>
-            <p class="mt-3 max-w-2xl text-slate-300">{{ __('public.contact.subtitle') }}</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-300">
+                {{ __('public.contact.eyebrow') }}
+            </span>
+
+            <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">
+                {{ __('public.contact.title') }}
+            </h1>
+
+            <p class="mt-3 max-w-2xl text-slate-300">
+                {{ __('public.contact.subtitle') }}
+            </p>
         </div>
     </section>
-    @php
-        // All static content is here. $t picks English or Arabic.
-        $t = fn(string $en, string $ar) => app()->isLocale('ar') ? $ar : $en;
 
-        $hotline = '19XXX';
-        $whatsapp = '201XXXXXXXXX'; // country code, digits only
-        $email = 'info@example.com';
-        $hours = $t('Every day, XX:XX to XX:XX', 'يومياً من XX:XX إلى XX:XX');
+    {{-- Contact Content --}}
+    <section class="bg-slate-50 py-12 sm:py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-        $branches = [
-            [
-                'name' => $t('First Branch', 'الفرع الأول'),
-                'address' => $t('Street, area, city', 'الشارع، المنطقة، المدينة'),
-                'phone' => '01XXXXXXXXX',
-                'map_url' => '#',
-            ],
-            [
-                'name' => $t('Second Branch', 'الفرع الثاني'),
-                'address' => $t('Street, area, city', 'الشارع، المنطقة، المدينة'),
-                'phone' => '01XXXXXXXXX',
-                'map_url' => '#',
-            ],
-        ];
+            <div class="grid items-start gap-8 lg:grid-cols-5">
 
-        $field = 'mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2';
-    @endphp
+                {{-- Clinic Information --}}
+                <div class="space-y-6 lg:col-span-2">
 
-    <section class="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div class="grid gap-10 lg:grid-cols-2">
-            <div>
-                <h1 class="text-3xl font-extrabold text-[#102741] sm:text-4xl">{{ $t('Contact us', 'تواصل معنا') }}</h1>
-                <p class="mt-3 max-w-xl text-slate-600">
-                    {{ $t('Call us, visit a branch or send a message.', 'اتصل بنا أو تفضل بزيارة أحد الفروع أو أرسل لنا رسالة.') }}
-                </p>
+                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
 
-                <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="tel:{{ preg_replace('/\D/', '', $hotline) }}"
-                        class="rounded-lg bg-[#102741] px-5 py-3 font-bold text-white hover:bg-[#1b3b60]">
-                        {{ $t('Call', 'اتصل') }} <span dir="ltr">{{ $hotline }}</span>
-                    </a>
-                    <a href="mailto:{{ $email }}"
-                        class="rounded-lg border border-slate-300 px-5 py-3 font-bold text-[#102741] hover:border-teal-600">{{ $email }}</a>
+                        <h2 class="text-xl font-bold text-[#102741]">
+                            {{ __('public.contact.information_title') }}
+                        </h2>
+
+                        {{-- Email --}}
+                        @if ($clinic->email)
+                            <div class="mt-7 flex items-start gap-4">
+                                <div
+                                    class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                                    <i class="fa-solid fa-envelope text-lg" aria-hidden="true"></i>
+                                </div>
+
+                                <div class="min-w-0">
+                                    <h3 class="text-sm font-semibold text-slate-500">
+                                        {{ __('public.contact.email') }}
+                                    </h3>
+
+                                    <a href="mailto:{{ $clinic->email }}" dir="ltr"
+                                        class="mt-1 inline-block break-all font-semibold text-[#102741] transition hover:text-teal-700">
+                                        {{ $clinic->email }}
+                                    </a>
+                                </div>
+                            </div>
+                        @endif
+
+                        {{-- General Working Hours --}}
+                        @if ($clinic->hours)
+                            <div class="mt-7 flex items-start gap-4">
+                                <div
+                                    class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                                    <i class="fa-regular fa-clock text-lg" aria-hidden="true"></i>
+                                </div>
+
+                                <div class="min-w-0">
+                                    <h3 class="text-sm font-semibold text-slate-500">
+                                        {{ __('public.contact.opening_hours') }}
+                                    </h3>
+
+                                    <p class="mt-1 font-semibold leading-7 text-[#102741]">
+                                        {{ $clinic->hours }}
+                                    </p>
+                                </div>
+                            </div>
+                        @endif
+
+                    </div>
+
+                    {{-- Branches --}}
+                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+
+                        <h2 class="text-xl font-bold text-[#102741]">
+                            {{ __('public.contact.branches_title') }}
+                        </h2>
+
+                        <div class="mt-5 divide-y divide-slate-200">
+
+                            @forelse ($branches as $branch)
+                                <article class="py-5 first:pt-0 last:pb-0">
+
+                                    <h3 class="text-lg font-bold text-[#102741]">
+                                        {{ $branch->name }}
+                                    </h3>
+
+                                    <p class="mt-2 text-sm leading-6 text-slate-600">
+                                        {{ $branch->address }}
+                                    </p>
+
+                                    {{-- Branch Phone Numbers --}}
+                                    @if ($branch->phone_links)
+                                        <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                                            @foreach ($branch->phone_links as $phone)
+                                                <a href="tel:{{ $phone['tel'] }}" dir="ltr"
+                                                    class="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 transition hover:text-teal-900">
+                                                    <i class="fa-solid fa-phone text-xs" aria-hidden="true"></i>
+                                                    {{ $phone['number'] }}
+                                                </a>
+                                            @endforeach
+                                        </div>
+                                    @endif
+
+                                    {{-- Google Maps --}}
+                                    @if ($branch->map_url)
+                                        <a href="{{ $branch->map_url }}" target="_blank" rel="noopener noreferrer"
+                                            class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#102741] transition hover:text-teal-700">
+                                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                            {{ __('public.contact.directions') }}
+                                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"
+                                                aria-hidden="true"></i>
+                                        </a>
+                                    @endif
+
+                                </article>
+                            @empty
+                                <p class="py-5 text-sm text-slate-500">
+                                    {{ __('public.contact.no_branches') }}
+                                </p>
+                            @endforelse
+
+                        </div>
+                    </div>
+
                 </div>
 
-                <h2 class="mt-8 text-lg font-bold text-[#102741]">{{ $t('Opening hours', 'مواعيد العمل') }}</h2>
-                <p class="text-slate-600">{{ $hours }}</p>
+                {{-- Contact Form --}}
+                <div class="lg:col-span-3">
+                    <x-contact-message class="h-full" />
+                </div>
 
-                <h2 class="mt-8 text-lg font-bold text-[#102741]">{{ $t('Our branches', 'فروعنا') }}</h2>
-                <ul class="mt-2 divide-y divide-slate-200">
-                    @foreach ($branches as $branch)
-                        <li class="py-4">
-                            <strong class="block">{{ $branch['name'] }}</strong>
-                            <span class="block text-slate-600">{{ $branch['address'] }}</span>
-                            <span class="mt-1 flex flex-wrap gap-4 font-semibold text-teal-700">
-                                <a href="tel:{{ preg_replace('/\D/', '', $branch['phone']) }}" dir="ltr"
-                                    class="hover:underline">{{ $branch['phone'] }}</a>
-                                <a href="{{ $branch['map_url'] }}" target="_blank" rel="noopener"
-                                    class="hover:underline">{{ $t('Directions', 'الاتجاهات') }}</a>
-                            </span>
-                        </li>
-                    @endforeach
-                </ul>
             </div>
-
-            <form id="contact-form" method="POST"
-                action="{{ route('localized.contact.store', ['locale' => app()->getLocale()]) }}"
-                data-whatsapp="{{ $whatsapp }}"
-                class="flex h-full flex-col justify-between self-stretch rounded-2xl border border-slate-200 bg-white p-6">
-
-                @csrf
-                <div class="space-y-4">
-                    <h2 class="text-xl font-bold text-[#102741]">{{ $t('Send us a message', 'أرسل لنا رسالة') }}</h2>
-
-                    @if (session('contact_sent'))
-                        <p class="rounded-lg bg-teal-50 p-3 text-teal-800">
-                            {{ $t('Your message was sent.', 'تم إرسال رسالتك.') }}</p>
-                    @endif
-                    @if ($errors->any())
-                        <p class="rounded-lg bg-rose-50 p-3 text-rose-800">{{ $errors->first() }}</p>
-                    @endif
-
-                    <label class="block font-semibold">{{ $t('Your name', 'الاسم') }}
-                        <input type="text" name="name" value="{{ old('name') }}" maxlength="100" required
-                            data-label="{{ $t('Name', 'الاسم') }}" class="{{ $field }}">
-                    </label>
-                    <label class="block font-semibold">{{ $t('Phone', 'رقم الهاتف') }}
-                        <input type="tel" name="phone" value="{{ old('phone') }}" maxlength="30" required
-                            data-label="{{ $t('Phone', 'الهاتف') }}" class="{{ $field }}">
-                    </label>
-
-                    <label class="block font-semibold">{{ $t('Message', 'الرسالة') }}
-                        <textarea name="message" rows="4" maxlength="2000" required data-label="{{ $t('Message', 'الرسالة') }}"
-                            class="{{ $field }}">{{ old('message') }}</textarea>
-                    </label>
-                </div>
-                <div class="mt-6 flex gap-3">
-                    <button type="submit"
-                        class="flex-1 rounded-lg bg-teal-700 px-5 py-3 text-lg font-bold text-white hover:bg-teal-800">
-                        {{ $t('Send message', 'إرسال الرسالة') }}
-                    </button>
-                    <button type="button" id="whatsapp-btn" aria-label="{{ $t('Send on WhatsApp', 'إرسال عبر واتساب') }}"
-                        title="{{ $t('Send on WhatsApp', 'إرسال عبر واتساب') }}"
-                        class="rounded-lg bg-[#25D366] px-4 text-white hover:bg-[#1da851]">
-                        <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
-                    </button>
-                </div>
-            </form>
         </div>
     </section>
+
 @endsection

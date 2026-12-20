@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers\Public\GET;
 
-use App\Http\Controllers\Controller;
+use App\Models\Clinic;
 use App\Models\Branch;
+use App\Http\Controllers\Controller;
 
 class ContactPageController extends Controller
 {
@@ -12,6 +13,10 @@ class ContactPageController extends Controller
      */
     public function __invoke()
     {
-        return view('public.contact', ['branches' => Branch::active()->get()]);
+        $clinic = Clinic::query()->firstOrFail();
+
+        $branches = Branch::active()->get();
+
+        return view('public.contact', compact('clinic', 'branches'));
     }
 }

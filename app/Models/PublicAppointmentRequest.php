@@ -2,23 +2,18 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 
+#[Table('public_appointment_requests')]
+#[Fillable('patient_name', 'phone', 'service', 'date', 'branch_id', 'message', 'status')]
 class PublicAppointmentRequest extends Model
 {
-    protected $fillable = [
-        'patient_name',
-        'phone',
-        'service',
-        'preferred_date',
-        'message',
-        'status',
-    ];
-
     protected function casts(): array
     {
         return [
-            'preferred_date' => 'datetime:Y-m-d h:i A',
+            'date' => 'datetime:Y-m-d h:i A',
             'created_at' => 'datetime:Y-m-d h:i A',
             'updated_at' => 'datetime:Y-m-d h:i A',
         ];

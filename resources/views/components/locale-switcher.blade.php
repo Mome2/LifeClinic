@@ -17,8 +17,7 @@
         <div
             class="min-w-35 absolute right-0 z-50 mt-2 overflow-hidden rounded-xl border border-gray-100 bg-white p-1.5 shadow-lg">
             @foreach ($languages as $code => $language)
-                <form method="POST"
-                    action="{{ route('localized.locale.switch', ['locale' => request()->route('locale')]) }}">
+                <form method="POST" action="{{ route('locale.switcher', ['locale' => request()->route('locale')]) }}">
                     @csrf
 
                     <input type="hidden" name="locale" value="{{ $code }}">

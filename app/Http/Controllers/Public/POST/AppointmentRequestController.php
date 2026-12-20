@@ -7,7 +7,7 @@ use App\Http\Requests\StoreAppointmentRequestPOST;
 use App\Models\PublicAppointmentRequest;
 use Illuminate\Http\RedirectResponse;
 
-class PublicAppointmentRequestController extends Controller
+class AppointmentRequestController extends Controller
 {
     /**
      * Handle the incoming request.
@@ -16,6 +16,9 @@ class PublicAppointmentRequestController extends Controller
     {
         PublicAppointmentRequest::create($request->validated());
 
-        return redirect()->back()->with('appointment_sent', true)->withFragment('appointment');
+        return redirect()
+            ->back()
+            ->with('appointment_request_sent', true)
+            ->withFragment('booking-section');
     }
 }

@@ -3,8 +3,9 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Clinic;
 use Illuminate\Database\Seeder;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,14 +18,27 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::create([
-            'name_ar' => 'المدير',
-            'name_en' => 'Admin',
-            'username' => 'admin',
-            'password' => bcrypt('admin'),
-            'postion_ar' => 'مدير العيادة',
-            'postion_en' => 'Clinic Manager',
-            'role' => 'admin',
-        ]);
+        User::query()->firstOrCreate(
+            ['username' => 'admin'],
+            [
+                'name_ar' => 'المدير',
+                'name_en' => 'Admin',
+                'username' => 'admin',
+                'password' => bcrypt('admin'),
+                'postion_ar' => 'مدير العيادة',
+                'postion_en' => 'Clinic Manager',
+                'role' => 'admin',
+            ]
+        );
+        Clinic::query()->firstOrCreate(
+            ['name_en' => 'Life Clinic'],
+            [
+                'name_ar' => 'مركز لايف',
+                'phones' => [],
+                'email' => 'info@lifecliniceg.com',
+                'hours_ar' => '٠٤:٠٠ م - ١٠:٠٠ م',
+                'hours_en' => '04:00 PM - 10:00 PM',
+            ]
+        );
     }
 }

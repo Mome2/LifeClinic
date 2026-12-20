@@ -314,7 +314,7 @@
 
     "public.hero.badge": "Evidence-Based Physiotherapy & Recovery",
     "public.hero.subtitle": "Personalized one-on-one rehabilitation programs led by certified physical therapists using modern therapeutic techniques.",
-    "public.hero.cta_primary": "Book via WhatsApp",
+    "public.hero.cta_primary": "Book your Appointment",
     "public.hero.cta_secondary": "Explore Services",
     "public.hero.stat_branches": "Clinic Branches",
     "public.hero.stat_programs": "Rehab Specialties",
@@ -444,6 +444,7 @@
     "public.gallery.photo_5": "Sports Recovery Area",
     "public.gallery.photo_6": "Consultation Room",
     "public.gallery.videos_title": "Videos",
+    "public.gallery.image_alt": "Life Clinic gallery image",
 
     "public.contact.subtitle": "Choose your service, check the session fee, and send your booking directly via WhatsApp.",
     "public.booking.subtitle": "Select your service or package to view the fee, then send your preferred date and branch directly to our reception on WhatsApp.",
@@ -481,7 +482,7 @@
     "public.footer.days_sat_thu": "Saturday – Thursday",
     "public.footer.day_fri": "Friday",
     "public.footer.closed": "Closed",
-    "public.footer.contact_us": "Contact Numbers",
+    "public.footer.contact_us": "Contact Us",
     "public.footer.hours_time": "4:00 PM – 10:00 PM",
     "public.footer.address": "Address",
     "public.footer.B1Address": "6th of October, Vodafone Square, Mehwar El Kafrrawy Street, Infinity Mall, 2nd Floor, Office C33, above Raneen Furniture Showroom",

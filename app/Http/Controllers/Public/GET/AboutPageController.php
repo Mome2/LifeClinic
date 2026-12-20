@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Public\GET;
 
 use App\Http\Controllers\Controller;
-use App\Models\Specialization;
 
 class AboutPageController extends Controller
 {
@@ -12,8 +11,6 @@ class AboutPageController extends Controller
      */
     public function __invoke()
     {
-        return view('public.home', [
-            'Specializations' => Specialization::count(),
-        ]);
+        return view('public.about');
     }
 }

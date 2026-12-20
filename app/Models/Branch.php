@@ -72,6 +72,20 @@ class Branch extends Model
         return $this->localized('hours');
     }
 
+    public function getPhoneLinksAttribute(): array
+    {
+        return collect($this->phones ?? [])
+            ->map(fn($phone) => trim((string) $phone))
+            ->filter()
+            ->map(fn($phone) => [
+                'number' => $phone,
+                'tel' => preg_replace('/\D+/', '', $phone),
+            ])
+            ->filter(fn($phone) => $phone['tel'] !== '')
+            ->values()
+            ->all();
+    }
+
     private function localized(string $field): ?string
     {
         $locale = app()->isLocale('ar') ? 'ar' : 'en';

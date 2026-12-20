@@ -1,18 +1,17 @@
 <?php
-//routes/Localizing.php
+//routes/web.php
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\PasswordChangeController;
 use App\Http\Controllers\FallbackRedirectController;
 use App\Http\Controllers\Localization\LocaleSwitchingController;
-use App\Http\Controllers\Public\POST\PublicAppointmentRequestController;
-use App\Http\Controllers\Public\POST\PublicContactMessageController;
+use App\Http\Controllers\Public\POST\AppointmentRequestController as PublicAppointmentRequestController;
+use App\Http\Controllers\Public\POST\ContactMessageController as PublicContactMessageController;
 use App\Http\Controllers\Public\GET\HomePageController as PublicHomePageController;
 use App\Http\Controllers\Public\GET\AboutPageController as PublicAboutPageController;
 use App\Http\Controllers\Public\GET\ServicesPageController as PublicServicesPageController;
 use App\Http\Controllers\Public\GET\DoctorsPageController as PublicDoctorsPageController;
-use App\Http\Controllers\Public\GET\PricesPageController as PublicPricesPageController;
 use App\Http\Controllers\Public\GET\GallaryPageController as PublicGallaryPageController;
 use App\Http\Controllers\Public\GET\PrivacyPageController as PublicPrivacyPageController;
 use App\Http\Controllers\Public\GET\TermsPageController as PublicTermsPageController;
@@ -24,12 +23,11 @@ Route::prefix('{locale}')
     ->where(['locale' => implode('|', array_keys(config('localization.languages'))),])
     ->group(function () {
 
-        Route::name('public')->group(function () {
+        Route::name('public.')->group(function () {
             Route::get('/', PublicHomePageController::class)->name('home');
             Route::get('/about',  PublicAboutPageController::class)->name('about');
             Route::get('/services',  PublicServicesPageController::class)->name('services');
             Route::get('/doctors',  PublicDoctorsPageController::class)->name('doctors');
-            Route::get('/prices',  PublicPricesPageController::class)->name('prices');
             Route::get('/gallery',  PublicGallaryPageController::class)->name('gallery');
             Route::get('/privacy',  PublicPrivacyPageController::class)->name('privacy');
             Route::get('/terms',  PublicTermsPageController::class)->name('terms');
@@ -37,7 +35,7 @@ Route::prefix('{locale}')
         });
 
         Route::post('/contact-request', PublicContactMessageController::class)->middleware('throttle:5,1')->name('contact.store');
-        Route::post('/appointment-request', [PublicAppointmentRequestController::class, 'store'])->middleware('throttle:5,1')->name('appointment.store');
+        Route::post('/appointment-request', PublicAppointmentRequestController::class)->middleware('throttle:5,1')->name('appointment.store');
         Route::post('/locale-switcher', LocaleSwitchingController::class)->name('locale.switcher');
 
         Route::middleware('guest')->group(function () {

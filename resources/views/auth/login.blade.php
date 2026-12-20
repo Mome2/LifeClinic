@@ -12,7 +12,7 @@
                 <div class="mx-auto max-w-lg">
 
                     <div class="relative z-20 mb-8 flex items-center justify-between gap-3">
-                        <a href="{{ route('localized.home', ['locale' => app()->getLocale()]) }}">
+                        <a href="{{ route('public.home', ['locale' => app()->getLocale()]) }}">
                             <div class="flex items-center gap-3">
                                 <img src="{{ asset('lifeclinic-logo.svg') }}" alt="Life Clinic"
                                     class="h-14 w-14 object-contain">
@@ -31,8 +31,7 @@
                         </p>
                     </div>
 
-                    <form id="loginForm" action="{{ route('localized.login', ['locale' => app()->getLocale()]) }}"
-                        method="POST">
+                    <form id="loginForm" action="{{ route('login', ['locale' => app()->getLocale()]) }}" method="POST">
                         @csrf
 
                         <div class="divide-y divide-gray-200">

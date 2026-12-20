@@ -11,10 +11,10 @@ return new class extends Migration
         Schema::create('public_appointment_requests', function (Blueprint $table) {
             $table->id();
             $table->string('patient_name', 120);
-            $table->string('patient_name_en', 120);
             $table->string('phone', 25);
             $table->string('service', 80);
             $table->date('date');
+            $table->foreignId('branch_id')->constrained('branches');
             $table->text('message')->nullable();
             $table->string('status', 20)->default('pending')->index();
             $table->timestampsTz();
