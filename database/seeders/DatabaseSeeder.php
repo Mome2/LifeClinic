@@ -40,5 +40,6 @@ class DatabaseSeeder extends Seeder
                 'hours_en' => '04:00 PM - 10:00 PM',
             ]
         );
+        $this->call(MenuItemSeeder::class);
     }
 }

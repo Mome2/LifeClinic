@@ -1,5 +1,6 @@
 <div {{ $attributes }}>
     @guest
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
         {{-- Replace the fallback number below with your business WhatsApp number (country code + number, no + or spaces) --}}
         <form id="contact-form" method="POST" action="{{ route('contact.store', ['locale' => app()->getLocale()]) }}"
             class="flex h-full flex-col justify-between self-stretch rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-8">

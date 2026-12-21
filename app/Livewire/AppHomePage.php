@@ -8,10 +8,13 @@ use Livewire\Component;
 #[Layout('app.layout')]
 class AppHomePage extends Component
 {
-    public function mount(): void {}
-
     public function render()
     {
-        return view();
+        $user = auth()->user();
+
+        return view('livewire.app-home-page', [
+            'name' => $user->localized_name,
+            'position' => $user->localized_postion,
+        ]);
     }
 }

@@ -508,5 +508,17 @@
     "dashboard.roles.doctor": "طبيب",
     "dashboard.roles.staff": "موظف",
     "dashboard.roles.receptionist": "موظف استقبال",
-    "dashboard.roles.accountant": "محاسب"
+    "dashboard.roles.accountant": "محاسب",
+
+    "app.nav.open_menu": "فتح القائمة",
+    "app.nav.close_menu": "إغلاق القائمة",
+    "app.nav.toggle_sidebar": "طي أو توسيع القائمة الجانبية",
+    "app.nav.info": "معلومات",
+    "app.menu.main": "القائمة الرئيسية",
+    "app.breadcrumb.label": "مسار التنقل",
+    "app.breadcrumb.home": "الرئيسية",
+    "app.attendance.not_checked_in": "لم يتم تسجيل الحضور",
+    "app.attendance.check_in": "تسجيل الحضور",
+    "app.coming_soon": "هذه الصفحة قريباً.",
+    "app.patients.title": "كل المرضى"
 }

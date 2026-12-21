@@ -44,7 +44,7 @@ class LocaleResolver
         }
 
         // Cookie preference.
-        $cookieLocale = $request->cookie('lifeclinic_locale');
+        $cookieLocale = $request->cookie(config('localization.cookie.name'));
 
         if ($cookieLocale && $this->localeManager->isSupported($cookieLocale)) {
             return $cookieLocale;

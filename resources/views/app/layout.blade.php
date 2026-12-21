@@ -11,11 +11,18 @@
     </head>
 
     <body class="min-h-screen bg-slate-50 text-[15px] leading-7 text-[#17283a] antialiased">
-        {{-- Step 2: header (logo, nav, user, tabs) goes here --}}
-        @include('app.partials.header')
-        <main>
-            {{ $slot }}
-        </main>
+        <div x-data="{ collapsed: $persist(false).as('app-sidebar-collapsed'), drawer: false }" class="flex min-h-screen">
+            <x-app-sidebar />
+
+            <div class="flex min-w-0 flex-1 flex-col">
+                <x-app-topbar />
+                <x-app-subbar />
+
+                <main class="flex-1 p-4 sm:p-6 lg:p-8">
+                    {{ $slot }}
+                </main>
+            </div>
+        </div>
     </body>
 
 </html>

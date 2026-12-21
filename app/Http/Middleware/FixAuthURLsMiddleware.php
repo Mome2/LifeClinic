@@ -20,11 +20,8 @@ class FixAuthURLsMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $locale = $this->resolver->resolve($request);
-
-        $urlLocale = $request->route('locale');
-
-        if ($request->isMethod('GET') && $urlLocale && $urlLocale !== $locale) {
+        $locale = app()->getLocale();
+        if ($request->isMethodSafe() && $request->route('locale') !== $locale) {
             $url = "/{$locale}/" . implode('/', array_slice($request->segments(), 1));
             $query = $request->getQueryString();
 

@@ -4,18 +4,51 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Auth;
 
 #[Table('patients')]
-#[Fillable(['name_ar', 'name_en', 'phone', 'phone_2', 'gender', 'date_of_birth', 'national_id', 'address', 'city', 'emergency_contact_name', 'emergency_contact_phone', 'is_active'])]
+#[Fillable([
+    'name_ar',
+    'name_en',
+    'phone',
+    'phone_2',
+    'gender',
+    'date_of_birth',
+    'national_id',
+    'address',
+    'job_title',
+    'condition_id',
+    'medical_condition',
+    'medical_procedures',
+    'current_medications',
+    'referral_source',
+    'referral_details',
+    'emergency_contact_name',
+    'emergency_contact_phone',
+    'is_active',
+])]
 class Patient extends Model
 {
     use SoftDeletes;
+
     protected static function booted(): void
     {
+        static::creating(function (Patient $patient) {
+            if (Auth::check()) {
+                $patient->created_by = Auth::id();
+            }
+        });
+
+        static::updating(function (Patient $patient) {
+            if (Auth::check()) {
+                $patient->updated_by = Auth::id();
+            }
+        });
+
         static::deleting(function (Patient $patient) {
             if (! $patient->isForceDeleting() && Auth::check()) {
                 $patient->deleted_by = Auth::id();
@@ -31,10 +64,20 @@ class Patient extends Model
     protected function casts(): array
     {
         return [
+            'date_of_birth' => 'date',
+            'medical_procedures' => 'array',
+            'is_active' => 'boolean',
             'created_at' => 'datetime:Y-m-d h:i A',
             'updated_at' => 'datetime:Y-m-d h:i A',
             'deleted_at' => 'datetime:Y-m-d h:i A',
         ];
+    }
+
+    // Relationships
+
+    public function condition(): BelongsTo
+    {
+        return $this->belongsTo(PrebuiltCondition::class, 'condition_id');
     }
 
     public function deletedBy(): BelongsTo
@@ -52,9 +95,11 @@ class Patient extends Model
         return $this->belongsTo(User::class, 'updated_by');
     }
 
-    public function scopeSearch($query, $search)
+    // Scopes
+
+    public function scopeSearch(Builder $query, string $search): Builder
     {
-        return $query->where(function ($q) use ($search) {
+        return $query->where(function (Builder $q) use ($search) {
             $q->where('name_ar', 'like', "%{$search}%")
                 ->orWhere('name_en', 'like', "%{$search}%")
                 ->orWhere('phone', 'like', "%{$search}%")
@@ -62,13 +107,14 @@ class Patient extends Model
         });
     }
 
-    public function scopeGender($query, $gender)
+    public function scopeGender(Builder $query, ?string $gender): Builder
     {
-        if ($gender) {
-            return $query->where('gender', $gender);
-        }
-        return $query;
+        return $gender
+            ? $query->where('gender', $gender)
+            : $query;
     }
+
+    // Accessors
 
     public function getAgeAttribute(): int
     {
@@ -93,6 +139,8 @@ class Patient extends Model
 
         return $this->getAttribute("{$field}_{$locale}");
     }
+
+    // Business Methods
 
     public function deactivate(): bool
     {

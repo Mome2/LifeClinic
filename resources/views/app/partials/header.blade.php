@@ -5,10 +5,10 @@
 @endphp
 
 <header class="border-b border-slate-200 bg-white">
-    <div class="mx-auto flex max-w-full px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto flex max-w-full">
 
         {{-- Logo: circle with a flat bottom --}}
-        <a href="{{ route('localized.dashboard', ['locale' => $locale]) }}" wire:navigate
+        <a href="{{ route('app', ['locale' => $locale]) }}" wire:navigate
             class="relative z-10 block h-[170px] w-[200px] shrink-0 overflow-hidden">
             <span class="flex size-[200px] items-center justify-center rounded-full bg-[#102741]">
                 <img src="{{ asset('lifeclinic-mark3.svg') }}" alt="Life Clinic" class="size-28">
@@ -26,7 +26,7 @@
                     <i class="fa-solid fa-bell" aria-hidden="true"></i>
                 </button>
 
-                <form method="POST" action="{{ route('localized.logout', ['locale' => $locale]) }}">
+                <form method="POST" action="{{ route('logout', ['locale' => $locale]) }}">
                     @csrf
                     <button type="submit" title="{{ __('public.nav.employee_logout') }}"
                         class="flex cursor-pointer items-center gap-1.5 rounded-lg bg-red-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-700">
@@ -66,18 +66,14 @@
 
             {{-- 3. Tabs --}}
             <nav class="flex h-11 items-stretch gap-1 overflow-x-auto pe-2 ps-[7.5rem]" aria-label="Tabs">
-                @foreach ($tabs as $key => $tab)
-                    <a href="{{ route($tab['route'], ['locale' => $locale]) }}" wire:navigate
-                        @class([
-                            'flex items-center whitespace-nowrap border-b-2 px-4 text-sm transition',
-                            'border-teal-600 font-semibold text-teal-700' => request()->routeIs(
-                                $tab['route']),
-                            'border-transparent font-medium text-slate-600 hover:text-[#102741]' => !request()->routeIs(
-                                $tab['route']),
-                        ])>
-                        {{ __("dashboard.tabs.{$key}") }}
-                    </a>
-                @endforeach
+                <a href="" wire:navigate @class([
+                    'flex items-center whitespace-nowrap border-b-2 px-4 text-sm transition',
+                    'border-teal-600 font-semibold text-teal-700' => request()->routeIs('app'),
+                    'border-transparent font-medium text-slate-600 hover:text-[#102741]' => !request()->routeIs(
+                        'app'),
+                ])>
+                    {{ __('dashboard.tabs.home') }}
+                </a>
             </nav>
         </div>
     </div>

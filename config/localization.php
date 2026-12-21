@@ -8,11 +8,8 @@ return [
             'direction' => 'ltr',
             'flag' => 'images/flags/usa.svg',
             'currency_symbol' => 'EGP',
-            'format' => [
-                'number_locale' => 'en_US',
-                'digits' => 'western',
-            ],
-
+            'number_locale' => 'en_US',
+            'digits' => 'western',
         ],
         'ar' => [
             'name' => 'Arabic',
@@ -20,10 +17,15 @@ return [
             'direction' => 'rtl',
             'flag' => 'images/flags/eg.svg',
             'currency_symbol' => 'ج.م',
-            'format' => [
-                'number_locale' => 'ar_EG',
-                'digits' => 'arabic_indic',
-            ],
+            'number_locale' => 'ar_EG',
+            'digits' => 'arabic_indic',
         ],
+    ],
+    'cookie' => [
+        'name' => 'lifeclinic_locale',
+        'lifetime' => 525600,
+        'http_only' => true,
+        'same_site' => 'lax',
+        'secure' => null,
     ],
 ];

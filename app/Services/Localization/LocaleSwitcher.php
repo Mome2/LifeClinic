@@ -15,7 +15,7 @@ class LocaleSwitcher
         $this->localeManager->set($locale);
 
         if ($user = $request->user()) {
-            $user->preferences()->updateOrCreate(
+            $user->preferences()->withTrashed()->updateOrCreate(
                 [],
                 ['locale' => $locale]
             );

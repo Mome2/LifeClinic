@@ -534,5 +534,17 @@
     "dashboard.roles.doctor": "Doctor",
     "dashboard.roles.staff": "Staff",
     "dashboard.roles.receptionist": "Receptionist",
-    "dashboard.roles.accountant": "Accountant"
+    "dashboard.roles.accountant": "Accountant",
+
+    "app.nav.open_menu": "Open menu",
+    "app.nav.close_menu": "Close menu",
+    "app.nav.toggle_sidebar": "Collapse or expand the sidebar",
+    "app.nav.info": "Info",
+    "app.menu.main": "Main menu",
+    "app.breadcrumb.label": "Breadcrumb",
+    "app.breadcrumb.home": "Home",
+    "app.attendance.not_checked_in": "Not checked in",
+    "app.attendance.check_in": "Check in",
+    "app.coming_soon": "This page is coming soon.",
+    "app.patients.title": "All patients"
 }

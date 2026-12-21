@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureMenuAccess;
 use App\Http\Middleware\FixAuthURLsMiddleware;
 use App\Http\Middleware\SetLocaleMiddleware;
 use Illuminate\Foundation\Application;
@@ -15,6 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->appendToGroup('web', [SetLocaleMiddleware::class]);
+        $middleware->alias([
+            'FixAuthURLs' => FixAuthURLsMiddleware::class,
+            'menu.access' => EnsureMenuAccess::class,
+        ]);
 
         $middleware->redirectGuestsTo(
             fn(Request $request) => route('login', [
@@ -27,10 +32,6 @@ return Application::configure(basePath: dirname(__DIR__))
                 'locale' => $request->route('locale') ?? app()->getLocale(),
             ])
         );
-
-        $middleware->alias([
-            'FixAuthURLs' => FixAuthURLsMiddleware::class,
-        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
