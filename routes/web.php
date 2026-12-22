@@ -18,6 +18,7 @@ use App\Http\Controllers\Public\GET\TermsPageController as PublicTermsPageContro
 use App\Http\Controllers\Public\GET\ContactPageController as PublicContactPageController;
 use App\Livewire\AppHomePage;
 use App\Livewire\Patients\Index as PatientsIndexPage;
+use App\Models\Patient;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('{locale}')
@@ -45,7 +46,7 @@ Route::prefix('{locale}')
 
         Route::middleware(['auth', 'FixAuthURLs'])->prefix('app')->group(function () {
             Route::get('/', AppHomePage::class)->name('app');
-            Route::get('/patients', PatientsIndexPage::class)->name('app.patients.index');
+            Route::get('/patients', PatientsIndexPage::class)->name('app.patients.index')->can('viewAny', Patient::class);
 
             Route::view('/change-password', 'auth.change-password')->name('password.change');
             Route::post('/change-password', PasswordChangeController::class)->name('password.update');
