@@ -3,31 +3,32 @@
 namespace Database\Seeders;
 
 use App\Models\MenuItem;
+use App\Models\Resource;
 use Illuminate\Database\Seeder;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class MenuItemSeeder extends Seeder
 {
-    use WithoutModelEvents;
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $this->item('app', 'الرئيسية', 'Home', 'fa-solid fa-house', 1);
+        $this->item('app.patients.index', 'المرضى', 'Patients', 'fa-solid fa-users', 2, 'patients');
+        $this->item('app.appointment-requests.index', 'طلبات المواعيد', 'Appointment requests', 'fa-solid fa-calendar-check', 3, 'appointment-requests');
+        $this->item('app.contact-messages.index', 'رسائل التواصل', 'Contact messages', 'fa-solid fa-envelope', 4, 'contact-messages');
+        $this->item('app.attendance.index', 'الحضور والانصراف', 'Attendance', 'fa-solid fa-clock', 5);
 
-        $patients = $this->group('المرضى', 'Patients', 'fa-solid fa-users', 2);
-        $this->item('app.patients.index', 'كل المرضى', 'All patients', null, 1, ['doctor', 'receptionist'], $patients);
-        $this->item('app.visits.index', 'الزيارات', 'Visits', null, 2, ['doctor', 'receptionist'], $patients);
+        $setup = $this->group('إعدادات العيادة', 'Clinic setup', 'fa-solid fa-hospital', 6);
+        $this->item('app.branches.index', 'الفروع', 'Branches', null, 1, 'branches', $setup);
+        $this->item('app.services.index', 'الخدمات', 'Services', null, 2, 'services', $setup);
+        $this->item('app.service-packages.index', 'باقات الخدمات', 'Service packages', null, 3, 'service-packages', $setup);
+        $this->item('app.service-categories.index', 'تصنيفات الخدمات', 'Service categories', null, 4, 'service-categories', $setup);
+        $this->item('app.specializations.index', 'التخصصات', 'Specializations', null, 5, 'specializations', $setup);
+        $this->item('app.prebuilt-conditions.index', 'الحالات الجاهزة', 'Prebuilt conditions', null, 6, 'prebuilt-conditions', $setup);
 
-        $this->item('app.appointments.index', 'المواعيد', 'Appointments', 'fa-solid fa-calendar-check', 3, ['doctor', 'receptionist']);
-        $this->item('app.consumables.index', 'المستهلكات', 'Consumables', 'fa-solid fa-boxes-stacked', 4, ['doctor', 'staff']);
-        $this->item('app.purchasing.index', 'المشتريات', 'Purchasing', 'fa-solid fa-cart-shopping', 5, ['accountant']);
-        $this->item('app.billing.index', 'الفواتير', 'Billing', 'fa-solid fa-file-invoice-dollar', 6, ['accountant', 'receptionist']);
-        $this->item('app.reports.index', 'التقارير', 'Reports', 'fa-solid fa-chart-column', 7, ['accountant']);
-        $this->item('app.attendance.index', 'الحضور والانصراف', 'Attendance', 'fa-solid fa-clock', 8);
-        $this->item('app.users.index', 'المستخدمون', 'Users', 'fa-solid fa-user-gear', 9, ['admin']);
-        $this->item('app.settings.index', 'الإعدادات', 'Settings', 'fa-solid fa-gear', 10, ['admin']);
+        $admin = $this->group('الإدارة', 'Administration', 'fa-solid fa-user-gear', 7);
+        $this->item('app.users.index', 'المستخدمون', 'Users', null, 1, 'users', $admin);
+        $this->item('app.roles.index', 'الأدوار', 'Roles', null, 2, 'roles', $admin);
+        $this->item('app.menu-items.index', 'عناصر القائمة', 'Menu items', null, 3, 'menu-items', $admin);
+        $this->item('app.clinic.index', 'بيانات العيادة', 'Clinic profile', null, 4, 'clinic', $admin);
     }
 
     private function group(string $ar, string $en, string $icon, int $order): MenuItem
@@ -44,7 +45,7 @@ class MenuItemSeeder extends Seeder
         string $en,
         ?string $icon,
         int $order,
-        ?array $roles = null,
+        ?string $resource = null,
         ?MenuItem $parent = null,
     ): MenuItem {
         return MenuItem::updateOrCreate(
@@ -54,7 +55,7 @@ class MenuItemSeeder extends Seeder
                 'name_ar' => $ar,
                 'name_en' => $en,
                 'icon' => $icon,
-                'roles' => $roles,
+                'resource_id' => $resource ? Resource::query()->where('slug', $resource)->value('id') : null,
                 'sort_order' => $order,
                 'is_active' => true,
             ],

@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 #[Table('users')]
 #[Guarded(['id'])]
@@ -43,6 +44,44 @@ class User extends Authenticatable
             'deleted_at' => 'datetime:Y-m-d h:i A',
         ];
     }
+
+    protected ?array $roleSlugs = null;
+
+    protected ?array $permissionKeys = null;
+
+    public function isSuperAdmin(): bool
+    {
+        return in_array('super-admin', $this->roleSlugs(), true);
+    }
+
+    public function hasPermission(string $resource, string $action): bool
+    {
+        return in_array("{$resource}:{$action}", $this->permissionKeys(), true);
+    }
+
+    private function roleSlugs(): array
+    {
+        return $this->roleSlugs ??= $this->roles()->pluck('roles.slug')->all();
+    }
+
+    /** All "resource:action" pairs the user holds. One query per request. */
+    private function permissionKeys(): array
+    {
+        return $this->permissionKeys ??= DB::table('user_roles')
+            ->join('roles', 'roles.id', '=', 'user_roles.role_id')
+            ->join('role_permissions', 'role_permissions.role_id', '=', 'roles.id')
+            ->join('permissions', 'permissions.id', '=', 'role_permissions.permission_id')
+            ->join('resources', 'resources.id', '=', 'permissions.resource_id')
+            ->join('actions', 'actions.id', '=', 'permissions.action_id')
+            ->where('user_roles.user_id', $this->id)
+            ->whereNull('roles.deleted_at')
+            ->whereNull('role_permissions.deleted_at')
+            ->whereNull('permissions.deleted_at')
+            ->get(['resources.slug as resource', 'actions.name as action'])
+            ->map(fn($row) => "{$row->resource}:{$row->action}")
+            ->all();
+    }
+
     protected static function booted(): void
     {
         static::deleting(function (User $user) {

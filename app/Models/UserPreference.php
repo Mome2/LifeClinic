@@ -35,6 +35,7 @@ class UserPreference extends Model
     {
         return $this->belongsTo(User::class);
     }
+
     public function getProfilePhotoUrlAttribute(): ?string
     {
         return $this->profile_photo_path

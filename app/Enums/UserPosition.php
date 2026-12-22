@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum UserRole: string
+enum UserPosition: string
 {
     case SUPER_ADMIN = 'super_admin';
     case ADMIN = 'admin';

@@ -166,6 +166,10 @@ class RbacSeeder extends Seeder
                 ['role_id', 'permission_id'],
                 ['updated_at']
             );
+            Role::query()->updateOrCreate(
+                ['slug' => 'super-admin'],
+                ['name' => 'Super Admin', 'description' => 'Full access. Skips every permission check.'],
+            );
         });
     }
 }

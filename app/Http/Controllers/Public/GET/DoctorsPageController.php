@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Public\GET;
 
-use App\Enums\UserRole;
+use App\Enums\UserPosition;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Database\Query\JoinClause;
@@ -15,7 +15,7 @@ class DoctorsPageController extends Controller
     public function __invoke()
     {
         $doctors = User::query()
-            ->where('users.role', UserRole::DOCTOR->value)
+            ->where('users.position_en', UserPosition::DOCTOR->value)
             ->where('users.is_active', true)
             ->leftJoin('user_preferences', function (JoinClause $join) {
                 $join->on('user_preferences.user_id', '=', 'users.id')

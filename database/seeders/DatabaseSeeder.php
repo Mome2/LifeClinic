@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\Role;
 use App\Models\Clinic;
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -40,5 +41,8 @@ class DatabaseSeeder extends Seeder
             ]
         );
         $this->call([RbacSeeder::class, MenuItemSeeder::class]);
+        User::query()->where('username', 'admin')->first()?->roles()->syncWithoutDetaching(
+            Role::query()->where('slug', 'super-admin')->pluck('id')
+        );
     }
 }

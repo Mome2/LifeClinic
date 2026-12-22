@@ -6,6 +6,7 @@ use App\Models\MenuItem;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Gate;
 
 class MenuBuilder
 {
@@ -18,7 +19,7 @@ class MenuBuilder
             ->roots()
             ->active()
             ->ordered()
-            ->with(['children' => fn($query) => $query->active()->ordered()])
+            ->with(['resource', 'children' => fn($query) => $query->active()->ordered()->with('resource')])
             ->get()
             ->map(fn(MenuItem $item) => $this->node($item, $user))
             ->filter()
@@ -61,7 +62,7 @@ class MenuBuilder
     /** Used by the middleware. Routes that are not in the menu stay open to logged-in users. */
     public function canAccessRoute(User $user, string $routeName): bool
     {
-        $item = MenuItem::query()->where('route_name', $routeName)->first();
+        $item = MenuItem::query()->with('resource')->where('route_name', $routeName)->first();
 
         if ($item === null) {
             return true;
@@ -70,14 +71,17 @@ class MenuBuilder
         return $item->is_active && $this->allows($item, $user);
     }
 
-    /** TEMPORARY rule. When your RBAC is ready, replace only this method. */
     public function allows(MenuItem $item, User $user): bool
     {
-        if (in_array($user->role, ['super_admin', 'admin'], true)) {
+        if ($item->resource === null) {
             return true;
         }
 
-        return $item->roles === null || in_array($user->role, $item->roles, true);
+        if ($item->resource->model === null) {
+            return false;
+        }
+
+        return Gate::forUser($user)->allows('viewAny', $item->resource->model);
     }
 
     private function node(MenuItem $item, User $user): ?array

@@ -18,7 +18,6 @@ return new class extends Migration
             $table->string('name_en', 100);
             $table->string('icon', 60)->nullable();
             $table->string('route_name', 100)->nullable()->unique();
-            $table->json('roles')->nullable();
             $table->boolean('is_active')->default(true);
             $table->unsignedSmallInteger('sort_order')->default(0);
             $table->timestampsTz();

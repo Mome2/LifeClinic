@@ -10,16 +10,20 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Table('menu_items')]
-#[Fillable(['parent_id', 'name_ar', 'name_en', 'icon', 'route_name', 'roles', 'is_active', 'sort_order'])]
+#[Fillable(['parent_id', 'name_ar', 'name_en', 'icon', 'route_name', 'resource_id', 'is_active', 'sort_order'])]
 class MenuItem extends Model
 {
     protected function casts(): array
     {
         return [
-            'roles' => 'array',
             'is_active' => 'boolean',
             'sort_order' => 'integer',
         ];
+    }
+
+    public function resource(): BelongsTo
+    {
+        return $this->belongsTo(Resource::class);
     }
 
     public function parent(): BelongsTo

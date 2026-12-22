@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('action_id')->constrained('actions');
             $table->timestampsTz();
             $table->softDeletesTz();
+            $table->foreignId('deleted_by')->nullable()->constrained('users');
             $table->unique(['resource_id', 'action_id']);
         });
     }

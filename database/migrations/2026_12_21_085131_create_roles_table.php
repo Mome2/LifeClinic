@@ -18,6 +18,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->timestampsTz();
             $table->softDeletesTz();
+            $table->foreignId('deleted_by')->nullable()->constrained('users');
         });
     }
 
