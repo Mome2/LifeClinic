@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 
 #[Table('service_packages')]
 class ServicePackage extends Model
@@ -25,6 +26,20 @@ class ServicePackage extends Model
         'validity_days',
         'is_active',
     ];
+    protected static function booted(): void
+    {
+        static::deleting(function (ServicePackage $ServicePackage): void {
+            if (! $ServicePackage->isForceDeleting() && Auth::check()) {
+                $ServicePackage->forceFill([
+                    'deleted_by' => Auth::id(),
+                ])->saveQuietly();
+            }
+        });
+
+        static::restoring(function (ServicePackage $ServicePackage): void {
+            $ServicePackage->deleted_by = null;
+        });
+    }
 
     protected function casts(): array
     {

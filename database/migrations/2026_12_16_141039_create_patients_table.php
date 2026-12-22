@@ -25,7 +25,6 @@ return new class extends Migration
             $table->string('phone_2', 20)->nullable();
             $table->enum('gender', ['male', 'female']);
             $table->date('date_of_birth');
-            $table->string('national_id', 14)->unique()->nullable();
             $table->string('address', 255)->nullable();
             $table->string('job_title', 50)->nullable();
             $table->foreignId('condition_id')->nullable()->constrained('prebuilt_conditions');
@@ -34,8 +33,7 @@ return new class extends Migration
             $table->string('current_medications', 255)->nullable();
             $table->string('referral_source', 50)->nullable();
             $table->string('referral_details', 255)->nullable();
-            $table->string('emergency_contact_name', 150)->nullable();
-            $table->string('emergency_contact_phone', 20)->nullable();
+            $table->foreignId('branch_id')->constrained('branches')->default('1');
             $table->boolean('is_active')->default(1);
             $table->timestampsTz();
             $table->foreignId('created_by')->constrained('users');

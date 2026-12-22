@@ -71,11 +71,10 @@ class Specialization extends Model
             'users_specializations',
             'specialization_id',
             'user_id'
-        )->where('role', UserRole::DOCTOR->value)
-            ->withTimestamps();
+        )->withTimestamps();
     }
 
-    public function scopeSearch($query, $search)
+    public function scopeSearch(Builder $query, string $search)
     {
         return $query->where(function ($q) use ($search) {
             $q->where('name_ar', 'like', "%{$search}%")

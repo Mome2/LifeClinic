@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 
 #[Table('service_categories')]
 class ServiceCategory extends Model
@@ -18,6 +19,20 @@ class ServiceCategory extends Model
         'is_active',
         'sort_order',
     ];
+    protected static function booted(): void
+    {
+        static::deleting(function (ServiceCategory $ServiceCategory): void {
+            if (! $ServiceCategory->isForceDeleting() && Auth::check()) {
+                $ServiceCategory->forceFill([
+                    'deleted_by' => Auth::id(),
+                ])->saveQuietly();
+            }
+        });
+
+        static::restoring(function (ServiceCategory $ServiceCategory): void {
+            $ServiceCategory->deleted_by = null;
+        });
+    }
 
     protected function casts(): array
     {

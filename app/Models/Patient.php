@@ -18,7 +18,6 @@ use Illuminate\Support\Facades\Auth;
     'phone_2',
     'gender',
     'date_of_birth',
-    'national_id',
     'address',
     'job_title',
     'condition_id',
@@ -27,8 +26,6 @@ use Illuminate\Support\Facades\Auth;
     'current_medications',
     'referral_source',
     'referral_details',
-    'emergency_contact_name',
-    'emergency_contact_phone',
     'is_active',
 ])]
 class Patient extends Model
@@ -102,8 +99,7 @@ class Patient extends Model
         return $query->where(function (Builder $q) use ($search) {
             $q->where('name_ar', 'like', "%{$search}%")
                 ->orWhere('name_en', 'like', "%{$search}%")
-                ->orWhere('phone', 'like', "%{$search}%")
-                ->orWhere('national_id', 'like', "%{$search}%");
+                ->orWhere('phone', 'like', "%{$search}%");
         });
     }
 

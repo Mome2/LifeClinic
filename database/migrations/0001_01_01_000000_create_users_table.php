@@ -19,9 +19,8 @@ return new class extends Migration
             $table->string('email')->unique()->nullable();
             $table->string('phone', 20)->nullable();
             $table->string('password');
-            $table->string('role', 10)->default('staff');
-            $table->string('postion_ar', 30)->default('موظف');
-            $table->string('postion_en', 30)->default('Employee');
+            $table->string('position_ar', 30)->default('موظف');
+            $table->string('position_en', 30)->default('Employee');
             $table->boolean('is_active')->default(1);
             $table->rememberToken();
             $table->timestampsTz();

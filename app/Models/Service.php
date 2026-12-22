@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 
 #[Table('services')]
 class Service extends Model
@@ -23,6 +24,20 @@ class Service extends Model
         'is_active',
         'sort_order',
     ];
+    protected static function booted(): void
+    {
+        static::deleting(function (Service $service): void {
+            if (! $service->isForceDeleting() && Auth::check()) {
+                $service->forceFill([
+                    'deleted_by' => Auth::id(),
+                ])->saveQuietly();
+            }
+        });
+
+        static::restoring(function (Service $service): void {
+            $service->deleted_by = null;
+        });
+    }
 
     protected function casts(): array
     {

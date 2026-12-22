@@ -1,0 +1,171 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Action;
+use App\Models\Branch;
+use App\Models\Clinic;
+use App\Models\MenuItem;
+use App\Models\Patient;
+use App\Models\Permission;
+use App\Models\PrebuiltCondition;
+use App\Models\PublicAppointmentRequest;
+use App\Models\PublicContactMessage;
+use App\Models\Resource;
+use App\Models\Role;
+use App\Models\Service;
+use App\Models\ServiceCategory;
+use App\Models\ServicePackage;
+use App\Models\Specialization;
+use App\Models\User;
+use App\Models\UserPreference;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+
+class RbacSeeder extends Seeder
+{
+    use WithoutModelEvents;
+
+    public function run(): void
+    {
+        $now = now();
+
+        $actions = [
+            ['name' => 'read',         'slug' => 'view',         'description' => 'View content of a resource'],
+            ['name' => 'create',       'slug' => 'store',        'description' => 'Create a new resource'],
+            ['name' => 'update',       'slug' => 'edit',         'description' => 'Update an existing resource'],
+            ['name' => 'delete',       'slug' => 'delete',       'description' => 'Soft-delete a resource'],
+            ['name' => 'restore',      'slug' => 'restore',      'description' => 'Restore a soft-deleted resource'],
+            ['name' => 'force_delete', 'slug' => 'force-delete', 'description' => 'Permanently erase a resource'],
+        ];
+
+        $resources = [
+            ['name' => 'Users',                'slug' => 'users',                'model' => User::class,                   'description' => 'Manage application user accounts and access',                                                 'sort_order' => 10],
+            ['name' => 'User Preferences',     'slug' => 'user-preferences',     'model' => UserPreference::class,         'description' => 'Profile photo, WhatsApp contact, bilingual bio, locale, and doctor sort order',                'sort_order' => 20],
+            ['name' => 'Specializations',      'slug' => 'specializations',      'model' => Specialization::class,         'description' => 'Manage medical specializations (Arabic/English names, descriptions, status, and sort order)',  'sort_order' => 30],
+            ['name' => 'Branches',             'slug' => 'branches',             'model' => Branch::class,                 'description' => 'Manage clinic branches, bilingual addresses, working hours, phones, WhatsApp, and map links',   'sort_order' => 40],
+            ['name' => 'Appointment Requests', 'slug' => 'appointment-requests', 'model' => PublicAppointmentRequest::class, 'description' => 'Review, update status, and manage incoming public appointment requests',                       'sort_order' => 50],
+            ['name' => 'Contact Messages',     'slug' => 'contact-messages',     'model' => PublicContactMessage::class,     'description' => 'Read and manage messages submitted through the public contact form',                            'sort_order' => 60],
+            ['name' => 'Patients',             'slug' => 'patients',             'model' => Patient::class,                'description' => 'Manage patient profiles, medical history, branch assignment, and status',                      'sort_order' => 70],
+            ['name' => 'Prebuilt Conditions',  'slug' => 'prebuilt-conditions',  'model' => PrebuiltCondition::class,      'description' => 'Manage selectable prebuilt medical conditions for patient records',                           'sort_order' => 80],
+            ['name' => 'Service Categories',   'slug' => 'service-categories',   'model' => ServiceCategory::class,        'description' => 'Manage categories for organizing clinic services',                                            'sort_order' => 90],
+            ['name' => 'Services',             'slug' => 'services',             'model' => Service::class,                'description' => 'Manage bilingual clinic services, categories, availability, and sort order',                  'sort_order' => 100],
+            ['name' => 'Service Packages',     'slug' => 'service-packages',     'model' => ServicePackage::class,         'description' => 'Manage pricing tiers, quantities, units, validity, and package status',                       'sort_order' => 110],
+            ['name' => 'Clinic Profile',       'slug' => 'clinic',               'model' => Clinic::class,                 'description' => 'Manage main clinic details, working hours, and social links',                                  'sort_order' => 120],
+            ['name' => 'Menu Items',           'slug' => 'menu-items',           'model' => MenuItem::class,               'description' => 'Manage navigation hierarchy, bilingual labels, icons, routes, role visibility, and sort order',  'sort_order' => 140],
+            ['name' => 'Roles',                'slug' => 'roles',                'model' => Role::class,                   'description' => 'Manage RBAC roles and their assigned permissions',                                             'sort_order' => 150],
+        ];
+
+        $roleSuffixes = [
+            'read'         => 'Viewer',
+            'create'       => 'Creator',
+            'update'       => 'Editor',
+            'delete'       => 'Deleter',
+            'restore'      => 'Restorer',
+            'force_delete' => 'Purger',
+        ];
+
+        DB::transaction(function () use ($actions, $resources, $roleSuffixes, $now): void {
+            // 1. Seed actions
+            Action::query()->upsert(
+                array_map(fn(array $a) => $a + ['created_at' => $now, 'updated_at' => $now], $actions),
+                ['slug'],
+                ['name', 'description', 'updated_at']
+            );
+
+            // 2. Seed resources
+            Resource::query()->upsert(
+                array_map(fn(array $r) => $r + ['created_at' => $now, 'updated_at' => $now], $resources),
+                ['slug'],
+                ['name', 'model', 'description', 'sort_order', 'updated_at']
+            );
+
+            $actionModels = Action::query()->get()->keyBy('name');
+            $resourceModels = Resource::query()->get()->keyBy('slug');
+
+            // 3. Sync permissions (resource x action)
+            $permissionRows = [];
+            foreach ($resourceModels as $resource) {
+                foreach ($actionModels as $action) {
+                    $permissionRows[] = [
+                        'resource_id' => $resource->id,
+                        'action_id' => $action->id,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ];
+                }
+            }
+
+            Permission::query()->upsert(
+                $permissionRows,
+                ['resource_id', 'action_id'],
+                ['updated_at']
+            );
+
+            $permissions = Permission::query()
+                ->get(['id', 'resource_id', 'action_id'])
+                ->keyBy(fn($p) => "{$p->resource_id}:{$p->action_id}");
+
+            // 4. Seed atomic roles + map slug => permission_id
+            $roleRows = [];
+            $slugToPermissionId = [];
+
+            foreach ($resources as $resourceData) {
+                $resource = $resourceModels[$resourceData['slug']];
+                $prefix = str_replace(' ', '', Str::singular($resourceData['name']));
+
+                foreach ($actions as $actionData) {
+                    $action = $actionModels[$actionData['name']];
+                    $suffix = $roleSuffixes[$actionData['name']] ?? Str::studly($actionData['name']);
+
+                    $roleName = "{$prefix}{$suffix}";
+                    $roleSlug = Str::kebab($roleName);
+
+                    $roleRows[] = [
+                        'name' => $roleName,
+                        'slug' => $roleSlug,
+                        'description' => "Allows {$actionData['name']} on {$resourceData['name']}",
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ];
+
+                    $permission = $permissions["{$resource->id}:{$action->id}"] ?? null;
+                    if ($permission) {
+                        $slugToPermissionId[$roleSlug] = $permission->id;
+                    }
+                }
+            }
+
+            Role::query()->upsert(
+                $roleRows,
+                ['slug'],
+                ['name', 'description', 'updated_at']
+            );
+
+            // 5. Sync role_permissions
+            $roleIdsBySlug = Role::query()
+                ->whereIn('slug', array_keys($slugToPermissionId))
+                ->pluck('id', 'slug');
+
+            $rolePermissionRows = [];
+            foreach ($slugToPermissionId as $roleSlug => $permissionId) {
+                if (isset($roleIdsBySlug[$roleSlug])) {
+                    $rolePermissionRows[] = [
+                        'role_id' => $roleIdsBySlug[$roleSlug],
+                        'permission_id' => $permissionId,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ];
+                }
+            }
+
+            DB::table('role_permissions')->upsert(
+                $rolePermissionRows,
+                ['role_id', 'permission_id'],
+                ['updated_at']
+            );
+        });
+    }
+}

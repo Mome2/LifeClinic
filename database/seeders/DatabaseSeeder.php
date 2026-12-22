@@ -25,9 +25,8 @@ class DatabaseSeeder extends Seeder
                 'name_en' => 'Admin',
                 'username' => 'admin',
                 'password' => bcrypt('admin'),
-                'postion_ar' => 'مدير العيادة',
-                'postion_en' => 'Clinic Manager',
-                'role' => 'admin',
+                'position_ar' => 'مدير العيادة',
+                'position_en' => 'Clinic Manager',
             ]
         );
         Clinic::query()->firstOrCreate(
@@ -40,6 +39,6 @@ class DatabaseSeeder extends Seeder
                 'hours_en' => '04:00 PM - 10:00 PM',
             ]
         );
-        $this->call(MenuItemSeeder::class);
+        $this->call([RbacSeeder::class, MenuItemSeeder::class]);
     }
 }

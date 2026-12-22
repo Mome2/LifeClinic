@@ -4,12 +4,12 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
-use App\Enums\UserRole;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Auth;
 
 #[Table('users')]
 #[Guarded(['id'])]
-#[Fillable(['name_ar', 'name_en', 'role', 'email', 'phone', 'password', 'role', 'postion_ar', 'postion_en', 'is_active'])]
+#[Fillable(['name_ar', 'name_en', 'username', 'email', 'phone', 'password', 'position_ar', 'position_en', 'is_active'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -77,30 +77,9 @@ class User extends Authenticatable
         )->withTimestamps();
     }
 
-    public function scopeActive($query)
+    public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);
-    }
-
-    public function scopeAdmins($query)
-    {
-        return $query->where('role', UserRole::ADMIN->value);
-    }
-
-    // Helper methods
-    public function isAdmin(): bool
-    {
-        return $this->role === UserRole::ADMIN;
-    }
-
-    public function isDoctor(): bool
-    {
-        return $this->role === UserRole::DOCTOR;
-    }
-
-    public function getRoleLabel(): string
-    {
-        return $this->role->label();
     }
 
     public function getLocalizedNameAttribute(): string
@@ -110,7 +89,7 @@ class User extends Authenticatable
 
     public function getLocalizedPostionAttribute(): string
     {
-        return (string) $this->localized('postion');
+        return (string) $this->localized('position');
     }
 
     private function localized(string $field): ?string
@@ -128,5 +107,9 @@ class User extends Authenticatable
     public function activate(): bool
     {
         return $this->update(['is_active' => true]);
+    }
+    public function roles(): BelongsToMany
+    {
+        return $this->belongsToMany(Role::class, 'user_roles')->withTimestamps();
     }
 }
