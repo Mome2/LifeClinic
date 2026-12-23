@@ -28,7 +28,7 @@ class AppSubbar extends Component
         return view('components.app-subbar', [
             'name' => $user->localized_name,
             'position' => $user->localized_postion,
-            'img' => $user->preference?->profile_photo_url,
+            'img' => $user->preferences?->profile_photo_url,
         ]);
     }
 }

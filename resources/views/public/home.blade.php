@@ -23,12 +23,13 @@
                 <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300">
                     {{ __('public.hero.subtitle') }}
                 </p>
-
                 <div class="mt-8 flex flex-wrap items-center gap-4">
-                    <a href="#booking-section"
-                        class="rounded-xl bg-teal-500 px-6 py-3.5 text-sm font-bold text-[#102741] shadow-md transition hover:bg-teal-400">
-                        {{ __('public.hero.cta_primary') }}
-                    </a>
+                    @guest
+                        <a href="#booking-section"
+                            class="rounded-xl bg-teal-500 px-6 py-3.5 text-sm font-bold text-[#102741] shadow-md transition hover:bg-teal-400">
+                            {{ __('public.hero.cta_primary') }}
+                        </a>
+                    @endguest
 
                     <a href="{{ route('public.services', ['locale' => app()->getLocale()]) }}"
                         class="rounded-xl border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">

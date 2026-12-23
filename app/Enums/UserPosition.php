@@ -5,7 +5,7 @@ namespace App\Enums;
 enum UserPosition: string
 {
     case SUPER_ADMIN = 'super_admin';
-    case ADMIN = 'admin';
+    case OWNER = 'owner';
     case DOCTOR = 'doctor';
     case STAFF = 'staff';
     case Receptionist = 'receptionist';
@@ -16,7 +16,7 @@ enum UserPosition: string
      */
     public function label(): string
     {
-        return __('roles.' . $this->value);
+        return __('position.' . $this->value);
     }
 
     /**

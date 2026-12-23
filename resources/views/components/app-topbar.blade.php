@@ -4,15 +4,10 @@
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
     </button>
 
-    <button type="button" @click="collapsed = ! collapsed" aria-label="{{ __('app.nav.toggle_sidebar') }}"
-        class="hidden size-9 items-center justify-center rounded-lg border border-slate-200 text-[#102741] hover:bg-slate-50 lg:flex">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
-    </button>
-
     <div class="ms-auto flex items-center gap-3">
         <button type="button" title="{{ __('app.nav.info') }}"
             class="flex size-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100">
-            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            <i class="fa-solid fa-bell" aria-hidden="true"></i>
         </button>
 
         <x-locale-switcher />
