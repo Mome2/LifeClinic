@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\DB;
 
 #[Table('users')]
 #[Guarded(['id'])]
-#[Fillable(['name_ar', 'name_en', 'username', 'email', 'phone', 'password', 'position_ar', 'position_en', 'is_active'])]
+#[Fillable(['name_ar', 'name_en', 'username', 'email', 'phone', 'password', 'position_ar', 'position_en', 'position', 'is_active'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {

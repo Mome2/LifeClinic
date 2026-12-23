@@ -13,7 +13,7 @@
 
                     {{-- Brand + locale switcher in the same row --}}
                     <div class="relative z-20 mb-8 flex items-center justify-between gap-3">
-                        <a href="{{ route('localized.dashboard', ['locale' => app()->getLocale()]) }}">
+                        <a href="{{ route('app', ['locale' => app()->getLocale()]) }}">
                             <div class="flex items-center gap-3">
                                 <img src="{{ asset('lifeclinic-logo.svg') }}" alt="Life Clinic"
                                     class="h-14 w-14 object-contain">
@@ -30,7 +30,7 @@
                         </p>
                     </div>
 
-                    <form method="POST" action="{{ route('localized.password.update', ['locale' => app()->getLocale()]) }}"
+                    <form method="POST" action="{{ route('password.update', ['locale' => app()->getLocale()]) }}"
                         id="changePasswordForm">
                         @csrf
 

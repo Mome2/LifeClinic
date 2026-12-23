@@ -15,7 +15,7 @@ class DoctorsPageController extends Controller
     public function __invoke()
     {
         $doctors = User::query()
-            ->where('users.position_en', UserPosition::DOCTOR->value)
+            ->where('users.position', UserPosition::DOCTOR->value)
             ->where('users.is_active', true)
             ->leftJoin('user_preferences', function (JoinClause $join) {
                 $join->on('user_preferences.user_id', '=', 'users.id')

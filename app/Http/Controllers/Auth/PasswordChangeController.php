@@ -15,6 +15,6 @@ class PasswordChangeController extends Controller
             'password' => Hash::make($request->password)
         ]);
 
-        return redirect()->route('localized.dashboard', [$request->route('locale') ?? app()->getLocale()])->with('success', __('auth.password_changed_successfully'));
+        return redirect()->route('app', [$request->route('locale') ?? app()->getLocale()])->with('success', __('auth.password_changed_successfully'));
     }
 }

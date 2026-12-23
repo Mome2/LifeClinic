@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder
                 'password' => bcrypt('admin'),
                 'position_ar' => 'مدير العيادة',
                 'position_en' => 'Clinic Manager',
+                'position' => 'super_admin'
             ]
         );
         Clinic::query()->firstOrCreate(
