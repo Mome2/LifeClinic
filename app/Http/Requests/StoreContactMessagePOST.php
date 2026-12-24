@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\Turnstile;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -23,7 +24,15 @@ class StoreContactMessagePOST extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name' => ['required', 'string', 'max:50'],
+            'phone' => ['required', 'string', 'max:15'],
+            'message' => ['required', 'string', 'max:2000'],
+            'cf-turnstile-response' => ['required', 'string', new Turnstile($this->ip())],
         ];
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return parent::getRedirectUrl() . '#contact-form';
     }
 }

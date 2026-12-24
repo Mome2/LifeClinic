@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\ClinicSocialLink;
+use App\Enums\SocialPlatform;
 use App\Models\Branch;
 use App\Models\User;
 use App\Models\Role;
@@ -26,7 +28,7 @@ class DatabaseSeeder extends Seeder
                 'name_ar' => 'المدير',
                 'name_en' => 'Admin',
                 'username' => 'admin',
-                'password' => bcrypt('admin'),
+                'password' => bcrypt('Aa@P@ssw0rd'),
                 'position_ar' => 'مدير العيادة',
                 'position_en' => 'Clinic Manager',
                 'position' => 'super_admin'
@@ -42,6 +44,66 @@ class DatabaseSeeder extends Seeder
                 'hours_en' => '04:00 PM - 10:00 PM',
             ]
         );
+        $clinicId = Clinic::query()->value('id') ?? 1;
+
+        $links = [
+            [
+                'platform' => SocialPlatform::FACEBOOK,
+                'url' => 'https://www.facebook.com/share/1Cd4KgB1ky/',
+                'is_active' => true,
+                'sort_order' => 10,
+            ],
+            [
+                'platform' => SocialPlatform::INSTAGRAM,
+                'url' => 'https://www.instagram.com/life_clinic_physiotherapy', // replace if your full URL differs
+                'is_active' => true,
+                'sort_order' => 10,
+            ],
+            [
+                'platform' => SocialPlatform::TIKTOK,
+                'url' => 'https://www.tiktok.com/@lifeclinic.physiotherapy',
+                'is_active' => true,
+                'sort_order' => 0,
+            ],
+            [
+                'platform' => SocialPlatform::YOUTUBE,
+                'url' => 'https://youtube.com/@lifeclinic-physiotherapy',
+                'is_active' => true,
+                'sort_order' => 0,
+            ],
+            [
+                'platform' => SocialPlatform::X,
+                'url' => 'https://x.com/LifeClinic26',
+                'is_active' => true,
+                'sort_order' => 0,
+            ],
+            [
+                'platform' => SocialPlatform::SNAPCHAT,
+                'url' => 'https://www.snapchat.com/add/life.clinic26',
+                'is_active' => true,
+                'sort_order' => 0,
+            ],
+            [
+                'platform' => SocialPlatform::LINKEDIN,
+                'url' => 'https://www.linkedin.com/in/life-clinic-physiotherapy', // replace if your full URL differs
+                'is_active' => true,
+                'sort_order' => 0,
+            ],
+        ];
+
+        foreach ($links as $link) {
+            ClinicSocialLink::query()->updateOrCreate(
+                [
+                    'clinic_id' => $clinicId,
+                    'platform' => $link['platform']->value,
+                ],
+                [
+                    'url' => $link['url'],
+                    'is_active' => $link['is_active'],
+                    'sort_order' => $link['sort_order'],
+                ]
+            );
+        }
         Branch::query()->firstOrCreate(
             ['name_en' => 'Vodafone Square Branch'],
             [

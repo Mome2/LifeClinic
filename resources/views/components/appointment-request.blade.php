@@ -1,6 +1,5 @@
 <div {{ $attributes }}>
     @guest
-        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
         <section id="booking-section" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
             <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
 
@@ -23,6 +22,14 @@
                         <div role="status"
                             class="mb-5 rounded-xl border border-green-200 bg-green-50 p-4 text-sm font-medium text-green-700">
                             {{ __('public.booking.success') }}
+                        </div>
+                    @endif
+
+                    @if ($errors->any())
+                        <div role="alert" data-server-alert
+                            class="mb-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-800">
+                            <i class="fa-solid fa-circle-exclamation mt-0.5 text-rose-600" aria-hidden="true"></i>
+                            <span>{{ $errors->first() }}</span>
                         </div>
                     @endif
                     <form id="appointment-request-form" method="POST" action="{{ $action ?? request()->url() }}"
@@ -161,5 +168,6 @@
                 </div>
             </div>
         </section>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     @endguest
 </div>

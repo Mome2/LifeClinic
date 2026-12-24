@@ -88,6 +88,11 @@ class StoreAppointmentRequestPOST extends FormRequest
         ];
     }
 
+    protected function getRedirectUrl(): string
+    {
+        return parent::getRedirectUrl() . '#booking-section';
+    }
+
     public function after(): array
     {
         return [

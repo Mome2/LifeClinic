@@ -23,7 +23,7 @@
                     <div role="status" data-server-alert
                         class="flex items-start gap-2.5 rounded-xl border border-teal-200 bg-teal-50 p-3.5 text-sm font-medium text-teal-800">
                         <i class="fa-solid fa-circle-check mt-0.5 text-teal-600" aria-hidden="true"></i>
-                        <span>{{ session('contact_sent') }}</span>
+                        <span>{{ __('contact.sent_message') }}</span>
                     </div>
                 @endif
 

@@ -13,7 +13,7 @@
                         {{-- Brand --}}
                         <div>
                             <div class="flex items-center gap-2.5">
-                                <img src="{{ asset('lifeclinic-mark3.svg') }}" alt="Life Clinic" class="h-8 w-8">
+                                <img src="{{ asset('lifeclinic-mark3.svg') }}" alt="Life Clinic" class="h-8 w-8 shrink-0">
 
                                 <span class="text-lg font-bold text-white">
                                     {{ __('public.brand.name') }}
@@ -44,30 +44,10 @@
 
                     </div>
 
-                    {{-- Social Media --}}
-                    @if ($socials)
-                        <div class="lg:mt-auto">
-                            <h4 class="text-sm font-bold uppercase tracking-wider text-white">
-                                {{ __('public.footer.follow_us') }}
-                            </h4>
-
-                            <div class="mt-3 flex flex-wrap gap-3">
-                                @foreach ($socials as $social)
-                                    <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
-                                        aria-label="{{ $social['label'] }}" title="{{ $social['label'] }}"
-                                        class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-lg transition-colors hover:border-teal-300 hover:text-teal-300">
-
-                                        <i class="fa-brands {{ $social['icon'] }}" aria-hidden="true"></i>
-                                    </a>
-                                @endforeach
-                            </div>
-                        </div>
-                    @endif
-
                 </div>
 
                 {{-- Working Hours + Contact + Addresses --}}
-                <div class="grid grid-cols-2 gap-x-6 gap-y-5 lg:col-span-2">
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-2">
 
                     {{-- Working Hours --}}
                     @if ($workingDays)
@@ -78,9 +58,10 @@
 
                             <ul class="mt-3 space-y-1.5 text-sm text-slate-200">
                                 @foreach ($workingDays as $workingDay)
-                                    <li class="flex gap-3">
+                                    <li
+                                        class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 sm:justify-start">
                                         <span>{{ $workingDay['day'] }}:</span>
-                                        <span class="whitespace-nowrap">{{ $workingDay['hours'] }}</span>
+                                        <span class="sm:whitespace-nowrap">{{ $workingDay['hours'] }}</span>
                                     </li>
                                 @endforeach
                             </ul>
@@ -88,7 +69,7 @@
                     @endif
 
                     {{-- Contact Information --}}
-                    <div>
+                    <div class="min-w-0">
                         <h4 class="text-sm font-bold uppercase tracking-wider text-white">
                             {{ __('public.footer.contact_us') }}
                         </h4>
@@ -99,9 +80,9 @@
                             @if ($clinic?->email)
                                 <li>
                                     <a href="mailto:{{ $clinic->email }}"
-                                        class="inline-flex items-center gap-2 text-slate-200 transition-colors hover:text-teal-300">
+                                        class="inline-flex max-w-full items-center gap-2 break-all text-slate-200 transition-colors hover:text-teal-300">
 
-                                        <i class="fa-solid fa-envelope text-xs" aria-hidden="true"></i>
+                                        <i class="fa-solid fa-envelope shrink-0 text-xs" aria-hidden="true"></i>
 
                                         <span>{{ $clinic->email }}</span>
                                     </a>
@@ -111,7 +92,7 @@
                             {{-- Branch Phone Numbers --}}
                             @foreach ($branches as $branch)
                                 @foreach ($branch->phones as $phone)
-                                    <li>
+                                    <li class="flex flex-wrap items-center gap-x-2 gap-y-1">
                                         @if ($branch->whatsapp === $phone)
                                             <a href="https://wa.me/{{ $branch->whatsapp }}" target="_blank"
                                                 rel="noopener noreferrer"
@@ -120,7 +101,7 @@
                                         @endif
                                         <a href="tel:{{ $phone }}"
                                             class="inline-flex items-center gap-2 text-slate-200 transition-colors hover:text-teal-300">
-                                            <i class="fa-solid fa-phone rtl:rotate-y-180 text-xs"
+                                            <i class="fa-solid fa-phone text-xs rtl:-scale-x-100"
                                                 aria-hidden="true"></i>
                                             <span dir="ltr">{{ $phone }}</span>
                                         </a>
@@ -134,7 +115,7 @@
                 </div>
                 {{-- Branch Addresses --}}
                 @if ($branches)
-                    <div class="col-span-3">
+                    <div class="min-w-0 lg:col-span-3" id="branches">
                         <h4 class="text-sm font-bold uppercase tracking-wider text-white">
                             {{ __('public.footer.address') }}
                         </h4>
@@ -143,10 +124,10 @@
                             @foreach ($branches as $branch)
                                 @if ($branch->address)
                                     <li class="flex items-start gap-2">
-                                        <i class="fa-solid fa-location-dot mt-1 text-teal-300" aria-hidden="true"></i>
-
-                                        <a href="{{ $branch->address }}" target="_blank" rel="noopener noreferrer"
-                                            class="inline-flex items-center gap-2 text-sm font-bold transition hover:text-teal-700">
+                                        <i class="fa-solid fa-location-dot mt-1 shrink-0 text-teal-300"
+                                            aria-hidden="true"></i>
+                                        <a href="{{ $branch->map_url }}" target="_blank" rel="noopener noreferrer"
+                                            class="inline-flex items-center gap-2 break-words text-sm font-bold text-slate-200 transition hover:text-teal-300">
                                             <span>{{ $branch->address }}</span>
                                         </a>
                                     </li>
@@ -155,11 +136,30 @@
                         </ul>
                     </div>
                 @endif
+                {{-- Social Media --}}
+                @if ($socials)
+                    <div class="min-w-0 lg:col-span-1">
+                        <h4 class="text-sm font-bold uppercase tracking-wider text-white">
+                            {{ __('public.footer.follow_us') }}
+                        </h4>
+
+                        <div class="mt-3 flex flex-wrap gap-2.5">
+                            @foreach ($socials as $social)
+                                <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
+                                    aria-label="{{ $social['label'] }}" title="{{ $social['label'] }}"
+                                    class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-lg transition-colors hover:border-teal-300 hover:text-teal-300">
+
+                                    <i class="fa-brands {{ $social['icon'] }}" aria-hidden="true"></i>
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             </div>
 
             {{-- Copyright + Legal + Employee Login --}}
             <div
-                class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-5 text-xs text-slate-400 sm:flex-row">
+                class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-5 text-center text-xs text-slate-400 sm:flex-row sm:text-start">
 
                 <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:justify-start">
 
@@ -186,7 +186,7 @@
 
                 @guest
                     <a href="{{ route('login', ['locale' => $locale]) }}"
-                        class="underline-offset-4 transition-colors hover:text-white hover:underline">
+                        class="inline-flex shrink-0 items-center gap-1.5 underline-offset-4 transition-colors hover:text-white hover:underline">
 
                         {{ __('public.nav.employee_login') }}
                         <i class="fa-solid fa-arrow-right text-sm rtl:rotate-180" aria-hidden="true"></i>
@@ -195,7 +195,7 @@
 
                 @auth
                     <a href="{{ route('app', ['locale' => $locale]) }}"
-                        class="underline-offset-4 transition-colors hover:text-white hover:underline">
+                        class="inline-flex shrink-0 items-center gap-1.5 underline-offset-4 transition-colors hover:text-white hover:underline">
 
                         {{ __('public.footer.dashboard') }}
                         <i class="fa-solid fa-arrow-right text-sm rtl:rotate-180" aria-hidden="true"></i>

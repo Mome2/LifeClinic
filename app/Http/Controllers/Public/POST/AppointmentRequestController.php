@@ -18,7 +18,7 @@ class AppointmentRequestController extends Controller
 
         return redirect()
             ->back()
-            ->with('appointment_request_sent', true)
+            ->with('appointment_request_sent', __('public.booking.success'))
             ->withFragment('booking-section');
     }
 }

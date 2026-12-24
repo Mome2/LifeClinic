@@ -39,7 +39,7 @@
 
                 {{-- Statistics --}}
                 <div class="mt-10 grid grid-cols-2 gap-6 border-t border-white/10 pt-6">
-                    <div>
+                    <a href="#branches">
                         <span class="block text-3xl font-extrabold text-teal-300">
                             {{ $branchCount }}
                         </span>
@@ -47,9 +47,9 @@
                         <span class="mt-1 block text-xs font-medium text-slate-300">
                             {{ __('public.hero.stat_branches') }}
                         </span>
-                    </div>
+                    </a>
 
-                    <div>
+                    <a href="#services">
                         <span class="block text-3xl font-extrabold text-teal-300">
                             {{ $specializationCount > 10 ? '10+' : $specializationCount }}
                         </span>
@@ -57,7 +57,7 @@
                         <span class="mt-1 block text-xs font-medium text-slate-300">
                             {{ __('public.hero.stat_programs') }}
                         </span>
-                    </div>
+                    </a>
                 </div>
             </div>
 
@@ -73,7 +73,7 @@
 
     {{-- 2. Featured Services --}}
     @if ($services->isNotEmpty())
-        <section class="bg-slate-50 py-20">
+        <section class="bg-slate-50 py-20" id="services">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                 <div class="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
