@@ -65,7 +65,7 @@
     </section>
 
     {{-- Why choose us --}}
-    <section class="bg-white py-16">
+    <section class="bg-slate-50 py-5">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 class="text-2xl font-bold text-[#102741] sm:text-3xl">{{ __('public.about.why_title') }}</h2>
             <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

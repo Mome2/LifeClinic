@@ -5,21 +5,13 @@
     </button>
 
     <div class="ms-auto flex items-center gap-3">
-        <button type="button" title="{{ __('app.nav.info') }}"
+        <button type="button" title="{{ __('app.nav.notifications') }}"
             class="flex size-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100">
             <i class="fa-solid fa-bell" aria-hidden="true"></i>
         </button>
 
         <x-locale-switcher />
+        <x-account-menu />
 
-        <form method="POST" action="{{ $logoutUrl }}">
-            @csrf
-
-            <button type="submit" title="{{ __('public.nav.employee_logout_hint') }}"
-                class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700">
-                <i class="fa-solid fa-right-from-bracket text-xs rtl:rotate-180" aria-hidden="true"></i>
-                <span class="hidden sm:inline">{{ __('public.nav.employee_logout') }}</span>
-            </button>
-        </form>
     </div>
 </header>

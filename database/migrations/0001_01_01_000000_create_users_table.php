@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('password');
             $table->string('position_ar', 30)->default('موظف');
             $table->string('position_en', 30)->default('Employee');
-            $table->string('position', 10)->default('staff');
+            $table->string('position', 15)->default('staff');
             $table->boolean('is_active')->default(1);
             $table->rememberToken();
             $table->timestampsTz();

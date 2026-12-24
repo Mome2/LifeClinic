@@ -67,7 +67,7 @@
 
                                 <div class="min-w-0">
                                     <h3 class="text-sm font-semibold text-slate-500">
-                                        {{ __('public.contact.opening_hours') }}
+                                        {{ __('public.footer.working_hours') }}
                                     </h3>
 
                                     <p class="mt-1 font-semibold leading-7 text-[#102741]">
@@ -100,17 +100,26 @@
                                     </p>
 
                                     {{-- Branch Phone Numbers --}}
-                                    @if ($branch->phone_links)
+                                    @if ($branch->phones)
                                         <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-                                            @foreach ($branch->phone_links as $phone)
-                                                <a href="tel:{{ $phone['tel'] }}" dir="ltr"
+                                            @foreach ($branch->phones as $phone)
+                                                <a href="tel:{{ $phone }}"
                                                     class="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 transition hover:text-teal-900">
-                                                    <i class="fa-solid fa-phone text-xs" aria-hidden="true"></i>
-                                                    {{ $phone['number'] }}
+                                                    <i class="fa-solid fa-phone rtl:rotate-y-180 text-xs"
+                                                        aria-hidden="true"></i>
+                                                    <span dir="ltr">{{ $phone }}</span>
                                                 </a>
                                             @endforeach
                                         </div>
                                     @endif
+                                    <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                                        <a href="https://wa.me/{{ $branch->whatsapp }}" target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 transition hover:text-teal-900">
+                                            <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i>
+                                            <span dir="ltr" class="unicode-isolate">{{ $branch->whatsapp }}</span>
+                                        </a>
+                                    </div>
 
                                     {{-- Google Maps --}}
                                     @if ($branch->map_url)

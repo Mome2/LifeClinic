@@ -73,6 +73,9 @@ class MenuBuilder
 
     public function allows(MenuItem $item, User $user): bool
     {
+        if ($user->isSuperAdmin()) {
+            return true;
+        }
         if ($item->resource === null) {
             return true;
         }

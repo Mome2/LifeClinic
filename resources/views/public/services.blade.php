@@ -31,7 +31,7 @@
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                 <h2 id="services-heading" class="sr-only">
-                    {{ __('public.services.title') }}
+                    {{ __('public.services.title1') }}
                 </h2>
 
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

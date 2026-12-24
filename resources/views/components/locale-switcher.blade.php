@@ -1,5 +1,26 @@
 <div {{ $attributes }}>
-    <details class="group relative inline-block">
+    {{-- < lg: compact side-by-side AR / EN (no dropdown, no arrow, no flags) --}}
+    <div class="inline-flex items-center gap-1 lg:hidden">
+        <span class="text-xs font-bold uppercase text-gray-900">
+            {{ $currentLocale }}
+        </span>
+
+        @foreach ($languages as $code => $language)
+            @continue($code === $currentLocale)
+
+            <form method="POST" action="{{ route('locale.switcher') }}" class="inline">
+                @csrf
+                <input type="hidden" name="locale" value="{{ $code }}">
+                <button type="submit"
+                    class="cursor-pointer text-xs font-medium uppercase text-gray-500 hover:text-gray-900">
+                    {{ $code }}
+                </button>
+            </form>
+        @endforeach
+    </div>
+
+    {{-- lg+: original dropdown unchanged --}}
+    <details class="group relative hidden lg:inline-block">
         <summary
             class="min-w-30 inline-flex cursor-pointer list-none items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 shadow-sm hover:bg-gray-50">
 
@@ -15,7 +36,7 @@
         </summary>
 
         <div
-            class="min-w-35 absolute right-0 z-50 mt-2 overflow-hidden rounded-xl border border-gray-100 bg-white p-1.5 shadow-lg">
+            class="min-w-35 absolute end-0 z-50 mt-2 overflow-hidden rounded-xl border border-gray-100 bg-white p-1.5 shadow-lg">
             @foreach ($languages as $code => $language)
                 <form method="POST" action="{{ route('locale.switcher') }}">
                     @csrf

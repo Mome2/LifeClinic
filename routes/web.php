@@ -44,14 +44,7 @@ Route::prefix('{locale}')
             Route::post('/login', LoginController::class)->name('login');
         });
 
-        Route::middleware(['auth', 'FixAuthURLs'])->prefix('app')->group(function () {
-            Route::get('/', AppHomePage::class)->name('app');
-            Route::get('/patients', PatientsIndexPage::class)->name('app.patients.index')->can('viewAny', Patient::class);
-
-            Route::view('/change-password', 'auth.change-password')->name('password.change');
-            Route::post('/change-password', PasswordChangeController::class)->name('password.update');
-            Route::post('/logout', LogoutController::class)->name('logout');
-        });
+        Route::middleware(['auth', 'FixAuthURLs', 'menu.access'])->prefix('app')->group(base_path('routes/app.php'));
 
         Route::redirect('/home', '/')->name('home.redirect');
         Route::redirect('/index', '/')->name('index.redirect');

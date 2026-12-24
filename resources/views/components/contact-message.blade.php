@@ -57,9 +57,9 @@
                         {{ __('contact.phone_label') }}
                         <span class="text-rose-500" aria-hidden="true">*</span>
                     </label>
-                    <input type="tel" id="contact-phone" name="phone" value="{{ old('phone') }}" maxlength="30"
-                        required autocomplete="tel" data-label="{{ __('contact.phone_label') }}"
-                        placeholder="{{ __('contact.phone_placeholder') }}"
+                    <input dir="{{ app()->isLocale('ar') ? 'rtl' : 'ltr' }}" type="tel" id="contact-phone"
+                        name="phone" value="{{ old('phone') }}" maxlength="30" required autocomplete="tel"
+                        data-label="{{ __('contact.phone_label') }}" placeholder="{{ __('contact.phone_placeholder') }}"
                         class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-teal-600 focus:bg-white focus:ring-2 focus:ring-teal-600/20">
                 </div>
 

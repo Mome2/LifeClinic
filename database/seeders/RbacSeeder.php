@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Action;
 use App\Models\Branch;
 use App\Models\Clinic;
+use App\Models\GalleryItem;
 use App\Models\MenuItem;
 use App\Models\Patient;
 use App\Models\Permission;
@@ -56,6 +57,13 @@ class RbacSeeder extends Seeder
             ['name' => 'Clinic Profile',       'slug' => 'clinic',               'model' => Clinic::class,                 'description' => 'Manage main clinic details, working hours, and social links',                                  'sort_order' => 120],
             ['name' => 'Menu Items',           'slug' => 'menu-items',           'model' => MenuItem::class,               'description' => 'Manage navigation hierarchy, bilingual labels, icons, routes, role visibility, and sort order',  'sort_order' => 140],
             ['name' => 'Roles',                'slug' => 'roles',                'model' => Role::class,                   'description' => 'Manage RBAC roles and their assigned permissions',                                             'sort_order' => 150],
+            ['name' => 'Attendance Records', 'slug' => 'attendance-records', 'model' => null, 'description' => 'All employees attendance (HR)', 'sort_order' => 160],
+            ['name' => 'Payroll', 'slug' => 'payroll', 'model' => null, 'description' => 'Employees payroll', 'sort_order' => 170],
+            ['name' => 'Invoices', 'slug' => 'invoices', 'model' => null, 'description' => 'Patient invoices', 'sort_order' => 180],
+            ['name' => 'Purchases', 'slug' => 'purchases', 'model' => null, 'description' => 'Purchasing', 'sort_order' => 190],
+            ['name' => 'Consumables', 'slug' => 'consumables', 'model' => null, 'description' => 'Consumables stock', 'sort_order' => 200],
+            ['name' => 'Reports', 'slug' => 'reports', 'model' => null, 'description' => 'Financial reports', 'sort_order' => 210],
+            ['name' => 'Gallery', 'slug' => 'gallery', 'model' => GalleryItem::class, 'description' => 'Public gallery images', 'sort_order' => 220],
         ];
 
         $roleSuffixes = [

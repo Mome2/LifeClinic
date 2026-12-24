@@ -26,6 +26,7 @@ use Illuminate\Support\Facades\Auth;
     'current_medications',
     'referral_source',
     'referral_details',
+    'branch_id',
     'is_active',
 ])]
 class Patient extends Model

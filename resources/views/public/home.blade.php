@@ -1,8 +1,8 @@
 @extends('public.layout')
 
-@section('title', __('public.meta.title'))
+@section('title', __('public.brand.name'))
 
-@section('meta_description', __('public.meta.description'))
+@section('meta_description', __('public.brand.description'))
 
 @section('content')
 
@@ -188,9 +188,7 @@
                         class="text-sm font-semibold text-teal-600 transition hover:text-teal-700">
                         {{ __('public.gallery.view_all') }}
 
-                        <span class="rtl:rotate-180">
-                            →
-                        </span>
+                        <i class="fa-solid fa-arrow-right rtl:rotate-180" aria-hidden="true"></i>
                     </a>
                 </div>
 

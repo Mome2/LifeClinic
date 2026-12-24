@@ -18,18 +18,6 @@
                 <p class="mt-1 text-teal-600">{{ $position }}</p>
             </div>
         </div>
-
-        {{-- Becomes a live Livewire component in the attendance step --}}
-        <div class="flex items-center gap-3">
-            <span class="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 sm:inline">
-                {{ __('app.attendance.not_checked_in') }}
-            </span>
-
-            <button type="button" disabled
-                class="rounded-lg bg-emerald-600 px-4 py-1.5 text-sm font-semibold text-white opacity-60">
-                {{ __('app.attendance.check_in') }}
-            </button>
-        </div>
     </div>
     <nav aria-label="{{ __('app.breadcrumb.label') }}" class="px-4 py-2 sm:px-6">
         <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-500">

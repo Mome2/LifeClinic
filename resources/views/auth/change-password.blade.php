@@ -18,7 +18,7 @@
                                 <img src="{{ asset('lifeclinic-logo.svg') }}" alt="Life Clinic"
                                     class="h-14 w-14 object-contain">
 
-                                <span class="text-2xl font-bold text-gray-900">{{ __('public.brand') }}</span>
+                                <span class="text-2xl font-bold text-gray-900">{{ __('public.brand.name') }}</span>
                             </div>
                         </a>
                     </div>

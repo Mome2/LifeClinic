@@ -6,11 +6,11 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=0.95">
         <meta name="theme-color" content="#102741">
-        <title>{{ __('public.meta.title') }}</title>
-        <meta name="description" content="{{ __('public.meta.description') }}">
+        <title>{{ __('public.brand.name') }}</title>
+        <meta name="description" content="{{ __('public.brand.description') }}">
         <meta property="og:type" content="website">
-        <meta property="og:title" content="{{ __('public.meta.title') }}">
-        <meta property="og:description" content="{{ __('public.meta.description') }}">
+        <meta property="og:title" content="{{ __('public.brand.name') }}">
+        <meta property="og:description" content="{{ __('public.brand.description') }}">
         <meta property="og:locale" content="{{ app()->isLocale('ar') ? 'ar_EG' : 'en_US' }}">
         <link rel="icon" type="image/svg+xml" href="{{ asset('lifeclinic-mark.svg') }}">
         @vite(['resources/css/app.css', 'resources/js/app.js'])

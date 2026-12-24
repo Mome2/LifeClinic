@@ -78,8 +78,8 @@
 
                             <ul class="mt-3 space-y-1.5 text-sm text-slate-200">
                                 @foreach ($workingDays as $workingDay)
-                                    <li class="flex justify-between gap-3">
-                                        <span>{{ $workingDay['day'] }}</span>
+                                    <li class="flex gap-3">
+                                        <span>{{ $workingDay['day'] }}:</span>
                                         <span class="whitespace-nowrap">{{ $workingDay['hours'] }}</span>
                                     </li>
                                 @endforeach
@@ -110,14 +110,19 @@
 
                             {{-- Branch Phone Numbers --}}
                             @foreach ($branches as $branch)
-                                @foreach ($branch['phones'] as $phone)
+                                @foreach ($branch->phones as $phone)
                                     <li>
-                                        <a href="tel:{{ $phone['tel'] }}" dir="ltr"
+                                        @if ($branch->whatsapp === $phone)
+                                            <a href="https://wa.me/{{ $branch->whatsapp }}" target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="inline-flex items-center gap-2 text-slate-200 transition-colors hover:text-teal-300">
+                                                <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i></a> /
+                                        @endif
+                                        <a href="tel:{{ $phone }}"
                                             class="inline-flex items-center gap-2 text-slate-200 transition-colors hover:text-teal-300">
-
-                                            <i class="fa-solid fa-phone text-xs" aria-hidden="true"></i>
-
-                                            <span>{{ $phone['number'] }}</span>
+                                            <i class="fa-solid fa-phone rtl:rotate-y-180 text-xs"
+                                                aria-hidden="true"></i>
+                                            <span dir="ltr">{{ $phone }}</span>
                                         </a>
                                     </li>
                                 @endforeach
@@ -126,29 +131,30 @@
                         </ul>
                     </div>
 
-                    {{-- Branch Addresses --}}
-                    @if ($branches)
-                        <div class="col-span-2">
-                            <h4 class="text-sm font-bold uppercase tracking-wider text-white">
-                                {{ __('public.footer.address') }}
-                            </h4>
-
-                            <ul class="mt-3 space-y-2 text-sm text-slate-400">
-                                @foreach ($branches as $branch)
-                                    @if ($branch['address'])
-                                        <li class="flex items-start gap-2">
-                                            <i class="fa-solid fa-location-dot mt-1 text-teal-300"
-                                                aria-hidden="true"></i>
-
-                                            <span>{{ $branch['address'] }}</span>
-                                        </li>
-                                    @endif
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-
                 </div>
+                {{-- Branch Addresses --}}
+                @if ($branches)
+                    <div class="col-span-3">
+                        <h4 class="text-sm font-bold uppercase tracking-wider text-white">
+                            {{ __('public.footer.address') }}
+                        </h4>
+
+                        <ul class="mt-3 space-y-2 text-sm text-slate-400">
+                            @foreach ($branches as $branch)
+                                @if ($branch->address)
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-location-dot mt-1 text-teal-300" aria-hidden="true"></i>
+
+                                        <a href="{{ $branch->address }}" target="_blank" rel="noopener noreferrer"
+                                            class="inline-flex items-center gap-2 text-sm font-bold transition hover:text-teal-700">
+                                            <span>{{ $branch->address }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
             </div>
 
             {{-- Copyright + Legal + Employee Login --}}
@@ -183,7 +189,7 @@
                         class="underline-offset-4 transition-colors hover:text-white hover:underline">
 
                         {{ __('public.nav.employee_login') }}
-                        {{ $accountArrow }}
+                        <i class="fa-solid fa-arrow-right text-sm rtl:rotate-180" aria-hidden="true"></i>
                     </a>
                 @endguest
 
@@ -192,7 +198,7 @@
                         class="underline-offset-4 transition-colors hover:text-white hover:underline">
 
                         {{ __('public.footer.dashboard') }}
-                        {{ $accountArrow }}
+                        <i class="fa-solid fa-arrow-right text-sm rtl:rotate-180" aria-hidden="true"></i>
                     </a>
                 @endauth
 

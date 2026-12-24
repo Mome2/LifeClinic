@@ -32,7 +32,7 @@
                         <div class="grid gap-5 sm:grid-cols-2">
                             <div>
                                 <label for="patient_name" class="block text-sm font-semibold text-[#102741]">
-                                    {{ __('public.booking.fields.name') }} *
+                                    {{ __('public.booking.fields.name') }} <span class="text-red-500">*</span>
                                 </label>
 
                                 <input type="text" id="patient_name" name="patient_name"
@@ -47,7 +47,7 @@
 
                             <div>
                                 <label for="patient_phone" class="block text-sm font-semibold text-[#102741]">
-                                    {{ __('public.booking.fields.phone') }} *
+                                    {{ __('public.booking.fields.phone') }} <span class="text-red-500">*</span>
                                 </label>
 
                                 <input type="tel" id="patient_phone" name="phone" value="{{ old('phone') }}"
@@ -62,7 +62,7 @@
 
                         <div>
                             <label for="booking_service" class="block text-sm font-semibold text-[#102741]">
-                                {{ __('public.booking.fields.service') }} *
+                                {{ __('public.booking.fields.service') }} <span class="text-red-500">*</span>
                             </label>
 
                             <select id="booking_service" name="service" required
@@ -97,7 +97,7 @@
                         <div class="grid gap-5 sm:grid-cols-2">
                             <div>
                                 <label for="booking_branch" class="block text-sm font-semibold text-[#102741]">
-                                    {{ __('public.booking.fields.branch') }} *
+                                    {{ __('public.booking.fields.branch') }} <span class="text-red-500">*</span>
                                 </label>
 
                                 <select id="booking_branch" name="branch_id" required
@@ -120,7 +120,7 @@
 
                             <div>
                                 <label for="booking_date" class="block text-sm font-semibold text-[#102741]">
-                                    {{ __('public.booking.fields.date') }} *
+                                    {{ __('public.booking.fields.date') }} <span class="text-red-500">*</span>
                                 </label>
 
                                 <input type="date" id="booking_date" name="date" value="{{ old('date') }}" required

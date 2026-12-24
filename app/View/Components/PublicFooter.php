@@ -24,8 +24,6 @@ class PublicFooter extends Component
 
     public string $locale;
 
-    public string $accountArrow;
-
     public int $year;
     /**
      * Create a new component instance.
@@ -33,8 +31,6 @@ class PublicFooter extends Component
     public function __construct()
     {
         $this->locale = app()->getLocale();
-
-        $this->accountArrow = app()->isLocale('ar') ? '←' : '→';
 
         $this->year = now()->year;
 
@@ -102,39 +98,12 @@ class PublicFooter extends Component
             ])
             ->all();
 
-        $workingDays[] = [
-            'day' => __('Fri'),
-            'hours' => __('public.footer.closed'),
-        ];
-
         return $workingDays;
     }
 
     private function getBranches(): array
     {
-        return Branch::active()
-            ->get()
-            ->map(function (Branch $branch) {
-                $phones = collect($branch->phones ?? [])
-                    ->map(function ($phone) {
-                        $number = trim((string) $phone);
-
-                        return [
-                            'number' => $number,
-                            'tel' => preg_replace('/\D+/', '', $number),
-                        ];
-                    })
-                    ->filter(fn($phone) => $phone['tel'] !== '')
-                    ->values()
-                    ->all();
-
-                return [
-                    'address' => $branch->address,
-                    'phones' => $phones,
-                ];
-            })
-            ->values()
-            ->all();
+        return Branch::active()->get()->values()->all();
     }
     /**
      * Get the view / contents that represent the component.

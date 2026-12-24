@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Traits\ToStringFormat;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -70,20 +71,6 @@ class Branch extends Model
     public function getHoursAttribute(): ?string
     {
         return $this->localized('hours');
-    }
-
-    public function getPhoneLinksAttribute(): array
-    {
-        return collect($this->phones ?? [])
-            ->map(fn($phone) => trim((string) $phone))
-            ->filter()
-            ->map(fn($phone) => [
-                'number' => $phone,
-                'tel' => preg_replace('/\D+/', '', $phone),
-            ])
-            ->filter(fn($phone) => $phone['tel'] !== '')
-            ->values()
-            ->all();
     }
 
     private function localized(string $field): ?string
