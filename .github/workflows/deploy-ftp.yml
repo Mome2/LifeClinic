@@ -1,0 +1,189 @@
+name: Build and deploy over FTP
+on:
+  push:
+    branches:
+      - FixedCodingStyle
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lifeclinic-ftp-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_DATABASE: lifeclinic
+          MARIADB_ROOT_PASSWORD: ci-only-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, pdo_mysql
+          coverage: none
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install PHP dependencies
+        run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+      - name: Build frontend assets
+        run: |
+          npm ci
+          npm run build
+      - name: Generate database SQL artifacts
+        env:
+          APP_ENV: production
+          APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+          DB_CONNECTION: mysql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_DATABASE: lifeclinic
+          DB_USERNAME: root
+          DB_PASSWORD: ci-only-password
+        run: |
+          mkdir -p artifacts
+          MYSQL_PWD="$DB_PASSWORD" mysql \
+            --host="$DB_HOST" --port="$DB_PORT" --user="$DB_USERNAME" \
+            --execute="ALTER DATABASE lifeclinic CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+          migration_files=""
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            before="${{ github.event.before }}"
+            if [[ -n "$before" && ! "$before" =~ ^0+$ ]]; then
+              modified="$(git diff --name-only --diff-filter=MRD "$before" "$GITHUB_SHA" -- 'database/migrations/*.php')"
+              if [[ -n "$modified" ]]; then
+                echo "::error::Do not edit applied migrations; add a new migration instead: $modified"
+                exit 1
+              fi
+              migration_files="$(git diff --name-only --diff-filter=A "$before" "$GITHUB_SHA" -- 'database/migrations/*.php')"
+            fi
+          fi
+          if [[ -n "$migration_files" ]]; then
+            mapfile -t files <<< "$migration_files"
+            mkdir -p "$RUNNER_TEMP/new-migrations"
+            for file in "${files[@]}"; do
+              mv "$file" "$RUNNER_TEMP/new-migrations/"
+            done
+            php artisan migrate --force
+            for file in "${files[@]}"; do
+              mv "$RUNNER_TEMP/new-migrations/$(basename "$file")" "$file"
+            done
+            php scripts/export-migration-sql.php "${files[@]}" > artifacts/database-migrations.sql
+          fi
+          php artisan migrate --force
+          MYSQL_PWD="$DB_PASSWORD" mysqldump \
+            --host="$DB_HOST" --port="$DB_PORT" --user="$DB_USERNAME" \
+            --default-character-set=utf8mb4 --no-data --skip-comments \
+            --skip-add-locks --skip-add-drop-table "$DB_DATABASE" > artifacts/database-initial.sql
+          MYSQL_PWD="$DB_PASSWORD" mysqldump \
+            --host="$DB_HOST" --port="$DB_PORT" --user="$DB_USERNAME" \
+            --default-character-set=utf8mb4 --no-create-info --skip-comments \
+            --skip-add-locks "$DB_DATABASE" migrations >> artifacts/database-initial.sql
+      - name: Prepare FTP deployment directories
+        run: |
+          mkdir -p deploy/htdocs/storage deploy/LifeClinic
+          : > deploy/htdocs/storage/index.html
+          cat > deploy/htdocs/storage/.htaccess <<'EOF'
+          Options -Indexes
+          <FilesMatch "\.(php|phtml|phar)$">
+              Require all denied
+          </FilesMatch>
+          EOF
+          cp -a public/. deploy/htdocs/
+          rsync -a \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='node_modules/' \
+            --exclude='tests/' \
+            --exclude='artifacts/' \
+            --exclude='deploy/' \
+            --exclude='.env*' \
+            --exclude='phpunit.xml' \
+            --exclude='README.md' \
+            --exclude='docs/' \
+            --exclude='scripts/' \
+            --exclude='database/database.sqlite' \
+            ./ deploy/LifeClinic/
+          for directory in \
+            deploy/LifeClinic/storage/framework/cache/data \
+            deploy/LifeClinic/storage/framework/cache/locks \
+            deploy/LifeClinic/storage/framework/sessions \
+            deploy/LifeClinic/storage/framework/views \
+            deploy/LifeClinic/storage/logs; do
+            mkdir -p "$directory"
+            : > "$directory/.keep"
+          done
+          php -r '
+            $index = file_get_contents("deploy/htdocs/index.php");
+            $index = str_replace("__DIR__.\x27/../storage", "__DIR__.\x27/../LifeClinic/storage", $index);
+            $index = str_replace("__DIR__.\x27/../vendor", "__DIR__.\x27/../LifeClinic/vendor", $index);
+            $index = str_replace("__DIR__.\x27/../bootstrap", "__DIR__.\x27/../LifeClinic/bootstrap", $index);
+            file_put_contents("deploy/htdocs/index.php", $index);
+          '
+      - name: Validate FTP settings
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PROTOCOL: ${{ vars.FTP_PROTOCOL }}
+          FTP_PORT: ${{ vars.FTP_PORT }}
+          FTP_HTDOCS_DIR: ${{ vars.FTP_HTDOCS_DIR }}
+          FTP_APP_DIR: ${{ vars.FTP_APP_DIR }}
+        run: |
+          for name in FTP_SERVER FTP_USERNAME FTP_PASSWORD FTP_PROTOCOL FTP_PORT FTP_HTDOCS_DIR FTP_APP_DIR; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Missing required GitHub Actions secret or variable: $name"
+              exit 1
+            fi
+          done
+          if [[ "$FTP_PROTOCOL" != "ftp" && "$FTP_PROTOCOL" != "ftps" ]]; then
+            echo "::error::FTP_PROTOCOL must be ftp or ftps"
+            exit 1
+          fi
+      - name: Upload app directory
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL }}
+          port: ${{ vars.FTP_PORT }}
+          server-dir: ${{ vars.FTP_APP_DIR }}
+          local-dir: deploy/LifeClinic/
+          exclude: |
+            **/.git*
+            **/.env*
+      - name: Upload public web root
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL }}
+          port: ${{ vars.FTP_PORT }}
+          server-dir: ${{ vars.FTP_HTDOCS_DIR }}
+          local-dir: deploy/htdocs/
+          exclude: |
+            **/.git*
+      - name: Upload SQL artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: lifeclinic-database-sql-${{ github.sha }}
+          path: artifacts/*.sql
+          if-no-files-found: error
