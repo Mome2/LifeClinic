@@ -89,11 +89,11 @@ jobs:
           php artisan migrate --force
           MYSQL_PWD="$DB_PASSWORD" mysqldump \
             --host="$DB_HOST" --port="$DB_PORT" --user="$DB_USERNAME" \
-            --default-character-set=utf8mb4 --no-data --skip-comments \
+            --default-character-set=utf8mb4 --column-statistics=0 --no-data --skip-comments \
             --skip-add-locks --skip-add-drop-table "$DB_DATABASE" > artifacts/database-initial.sql
           MYSQL_PWD="$DB_PASSWORD" mysqldump \
             --host="$DB_HOST" --port="$DB_PORT" --user="$DB_USERNAME" \
-            --default-character-set=utf8mb4 --no-create-info --skip-comments \
+            --default-character-set=utf8mb4 --column-statistics=0 --no-create-info --skip-comments \
             --skip-add-locks "$DB_DATABASE" migrations >> artifacts/database-initial.sql
       - name: Prepare FTP deployment directories
         run: |
