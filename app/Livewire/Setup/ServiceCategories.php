@@ -15,6 +15,8 @@ class ServiceCategories extends CrudPage
 
     protected array $searchIn = ['name', 'slug'];
 
+    protected array $required = ['name', 'slug'];
+
     protected function columns(): array
     {
         return ['name', 'slug', 'sort_order', 'is_active'];

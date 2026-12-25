@@ -6,9 +6,21 @@ use App\Models\Action;
 use App\Models\Branch;
 use App\Models\Clinic;
 use App\Models\GalleryItem;
+use App\Models\AttendanceRecord;
+use App\Models\InsuranceCompany;
+use App\Models\Invoice;
+use App\Models\InvoicePayment;
+use App\Models\InventoryItem;
+use App\Models\LabOrder;
 use App\Models\MenuItem;
 use App\Models\Patient;
+use App\Models\PatientInsurance;
+use App\Models\PatientPackage;
+use App\Models\PatientVisit;
 use App\Models\Permission;
+use App\Models\PayrollRecord;
+use App\Models\Purchase;
+use App\Models\PurchaseItem;
 use App\Models\PrebuiltCondition;
 use App\Models\PublicAppointmentRequest;
 use App\Models\PublicContactMessage;
@@ -57,13 +69,20 @@ class RbacSeeder extends Seeder
             ['name' => 'Clinic Profile',       'slug' => 'clinic',               'model' => Clinic::class,                 'description' => 'Manage main clinic details, working hours, and social links',                                  'sort_order' => 120],
             ['name' => 'Menu Items',           'slug' => 'menu-items',           'model' => MenuItem::class,               'description' => 'Manage navigation hierarchy, bilingual labels, icons, routes, role visibility, and sort order',  'sort_order' => 140],
             ['name' => 'Roles',                'slug' => 'roles',                'model' => Role::class,                   'description' => 'Manage RBAC roles and their assigned permissions',                                             'sort_order' => 150],
-            ['name' => 'Attendance Records', 'slug' => 'attendance-records', 'model' => null, 'description' => 'All employees attendance (HR)', 'sort_order' => 160],
-            ['name' => 'Payroll', 'slug' => 'payroll', 'model' => null, 'description' => 'Employees payroll', 'sort_order' => 170],
-            ['name' => 'Invoices', 'slug' => 'invoices', 'model' => null, 'description' => 'Patient invoices', 'sort_order' => 180],
-            ['name' => 'Purchases', 'slug' => 'purchases', 'model' => null, 'description' => 'Purchasing', 'sort_order' => 190],
-            ['name' => 'Consumables', 'slug' => 'consumables', 'model' => null, 'description' => 'Consumables stock', 'sort_order' => 200],
-            ['name' => 'Reports', 'slug' => 'reports', 'model' => null, 'description' => 'Financial reports', 'sort_order' => 210],
+            ['name' => 'Attendance Records', 'slug' => 'attendance-records', 'model' => AttendanceRecord::class, 'description' => 'All employees attendance (HR)', 'sort_order' => 160],
+            ['name' => 'Payroll', 'slug' => 'payroll', 'model' => PayrollRecord::class, 'description' => 'Employees payroll', 'sort_order' => 170],
+            ['name' => 'Invoices', 'slug' => 'invoices', 'model' => Invoice::class, 'description' => 'Patient invoices and payments', 'sort_order' => 180],
+            ['name' => 'Purchases', 'slug' => 'purchases', 'model' => Purchase::class, 'description' => 'Purchasing', 'sort_order' => 190],
+            ['name' => 'Consumables', 'slug' => 'consumables', 'model' => InventoryItem::class, 'description' => 'Consumables stock', 'sort_order' => 200],
+            ['name' => 'Reports', 'slug' => 'reports', 'model' => Invoice::class, 'description' => 'Financial reports', 'sort_order' => 210],
             ['name' => 'Gallery', 'slug' => 'gallery', 'model' => GalleryItem::class, 'description' => 'Public gallery images', 'sort_order' => 220],
+            ['name' => 'Clinical Visits', 'slug' => 'clinical-visits', 'model' => PatientVisit::class, 'description' => 'Evaluations, treatment sessions, and patient queue', 'sort_order' => 230],
+            ['name' => 'Laboratory Orders', 'slug' => 'lab-orders', 'model' => LabOrder::class, 'description' => 'Patient laboratory orders and results', 'sort_order' => 240],
+            ['name' => 'Insurance Companies', 'slug' => 'insurance-companies', 'model' => InsuranceCompany::class, 'description' => 'Insurance provider directory', 'sort_order' => 250],
+            ['name' => 'Patient Insurance', 'slug' => 'patient-insurances', 'model' => PatientInsurance::class, 'description' => 'Patient policies and visit authorizations', 'sort_order' => 260],
+            ['name' => 'Invoice Payments', 'slug' => 'invoice-payments', 'model' => InvoicePayment::class, 'description' => 'Record invoice payments', 'sort_order' => 270],
+            ['name' => 'Patient Packages', 'slug' => 'patient-packages', 'model' => PatientPackage::class, 'description' => 'Assign and track treatment packages', 'sort_order' => 280],
+            ['name' => 'Purchase Items', 'slug' => 'purchase-items', 'model' => PurchaseItem::class, 'description' => 'Purchase line items and inventory receipts', 'sort_order' => 290],
         ];
 
         $roleSuffixes = [

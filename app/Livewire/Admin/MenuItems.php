@@ -16,6 +16,8 @@ class MenuItems extends CrudPage
 
     protected array $searchIn = ['name_ar', 'name_en', 'route_name'];
 
+    protected array $required = ['name_ar', 'name_en'];
+
     protected function columns(): array
     {
         return ['name_ar', 'name_en', 'route_name', 'sort_order', 'is_active'];

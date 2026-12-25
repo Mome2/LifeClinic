@@ -15,6 +15,8 @@ class Conditions extends CrudPage
 
     protected array $searchIn = ['name_ar', 'name_en'];
 
+    protected array $required = ['name_ar'];
+
     protected function columns(): array
     {
         return ['name_ar', 'name_en', 'is_active'];

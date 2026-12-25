@@ -15,6 +15,8 @@ class ClinicManagment extends CrudPage
 
     protected array $without = ['create', 'delete', 'restore', 'forceDelete'];
 
+    protected array $required = ['name_ar', 'name_en'];
+
     protected function columns(): array
     {
         return ['name_ar', 'name_en', 'email'];

@@ -3,6 +3,7 @@
 
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\PasswordChangeController;
+use App\Http\Controllers\LabResultController;
 use App\Livewire\AppHomePage;
 use App\Livewire\Patients\Index as PatientsIndex;
 use App\Livewire\Patients\Conditions as PatientsConditions;
@@ -24,6 +25,13 @@ use App\Livewire\Setup\Gallery as SetupGallery;
 use App\Livewire\Admin\Roles as AdminRoles;
 use App\Livewire\Admin\MenuItems as AdminMenuItems;
 use App\Livewire\Finance\Reports as FinanceReports;
+use App\Livewire\Finance\InvoicePayments as FinanceInvoicePayments;
+use App\Livewire\Finance\InsuranceCompanies as FinanceInsuranceCompanies;
+use App\Livewire\Finance\PatientInsurances as FinancePatientInsurances;
+use App\Livewire\Finance\PurchaseItems as FinancePurchaseItems;
+use App\Livewire\Reception\Queue as ReceptionQueue;
+use App\Livewire\Patients\Care as PatientCare;
+use App\Models\AttendanceRecord;
 use App\Livewire\My\Attendance as MyAttendance;
 use App\Livewire\My\Profile as MyProfile;
 use App\Models\Branch;
@@ -31,6 +39,15 @@ use App\Models\Clinic;
 use App\Models\GalleryItem;
 use App\Models\MenuItem;
 use App\Models\Patient;
+use App\Models\PatientVisit;
+use App\Models\Invoice;
+use App\Models\InvoicePayment;
+use App\Models\InsuranceCompany;
+use App\Models\PatientInsurance;
+use App\Models\PayrollRecord;
+use App\Models\Purchase;
+use App\Models\PurchaseItem;
+use App\Models\InventoryItem;
 use App\Models\PrebuiltCondition;
 use App\Models\PublicAppointmentRequest;
 use App\Models\PublicContactMessage;
@@ -46,21 +63,30 @@ Route::get('/', AppHomePage::class)->name('app');
 
 // Patients
 Route::get('/patients', PatientsIndex::class)->name('app.patients.index')->can('viewAny', Patient::class);
+Route::get('/patients/{patient}/care', PatientCare::class)->name('app.patients.care')
+    ->can('viewAny', PatientVisit::class)->can('view', Patient::class);
 Route::get('/patients/conditions', PatientsConditions::class)->name('app.prebuilt-conditions.index')->can('viewAny', PrebuiltCondition::class);
 
 // Reception
 Route::get('/appointment-requests', ReceptionAppointmentRequests::class)->name('app.appointment-requests.index')->can('viewAny', PublicAppointmentRequest::class);
 Route::get('/contact-messages', ReceptionContactMessages::class)->name('app.contact-messages.index')->can('viewAny', PublicContactMessage::class);
+Route::get('/clinical-queue', ReceptionQueue::class)->name('app.clinical-queue.index')->can('viewAny', PatientVisit::class);
+Route::get('/lab-orders/{labOrder}/result', [LabResultController::class, 'download'])
+    ->name('app.lab-results.download');
 
 // HR
 Route::get('/hr/employees', HrEmployees::class)->name('app.users.index')->can('viewAny', User::class);
-Route::get('/hr/attendance', HrAttendance::class)->name('app.attendance-records.index');
-Route::get('/hr/payroll', HrPayroll::class)->name('app.payroll.index');
+Route::get('/hr/attendance', HrAttendance::class)->name('app.attendance-records.index')->can('viewAny', AttendanceRecord::class);
+Route::get('/hr/payroll', HrPayroll::class)->name('app.payroll.index')->can('viewAny', PayrollRecord::class);
 
 // Finance & stock
-Route::get('/finance/invoices', FinanceInvoices::class)->name('app.invoices.index');
-Route::get('/finance/purchases', FinancePurchases::class)->name('app.purchases.index');
-Route::get('/finance/consumables', FinanceConsumables::class)->name('app.consumables.index');
+Route::get('/finance/invoices', FinanceInvoices::class)->name('app.invoices.index')->can('viewAny', Invoice::class);
+Route::get('/finance/invoice-payments', FinanceInvoicePayments::class)->name('app.invoice-payments.index')->can('viewAny', InvoicePayment::class);
+Route::get('/finance/purchases', FinancePurchases::class)->name('app.purchases.index')->can('viewAny', Purchase::class);
+Route::get('/finance/purchase-items', FinancePurchaseItems::class)->name('app.purchase-items.index')->can('viewAny', PurchaseItem::class);
+Route::get('/finance/consumables', FinanceConsumables::class)->name('app.consumables.index')->can('viewAny', InventoryItem::class);
+Route::get('/finance/insurance-companies', FinanceInsuranceCompanies::class)->name('app.insurance-companies.index')->can('viewAny', InsuranceCompany::class);
+Route::get('/finance/patient-insurances', FinancePatientInsurances::class)->name('app.patient-insurances.index')->can('viewAny', PatientInsurance::class);
 Route::get('/finance/reports', FinanceReports::class)->name('app.reports.index');
 
 // Clinic setup

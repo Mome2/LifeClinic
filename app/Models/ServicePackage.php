@@ -56,4 +56,11 @@ class ServicePackage extends Model
     {
         return $this->belongsTo(Service::class);
     }
+
+    public function services(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Service::class, 'service_package_services')
+            ->withPivot('sessions_included')
+            ->withTimestamps();
+    }
 }

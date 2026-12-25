@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Models\Branch;
+
 class CurrentBranch
 {
     private const KEY = 'current_branch_id';
@@ -34,6 +36,7 @@ class CurrentBranch
             return;
         }
 
+        abort_unless(Branch::query()->active()->whereKey($branchId)->exists(), 404);
         session()->put(self::KEY, $branchId);
     }
 }

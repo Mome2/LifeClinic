@@ -28,6 +28,9 @@
         @if ($message !== '')
             <p role="alert" class="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">{{ $message }}</p>
         @endif
+        @error('location')
+            <p role="alert" class="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{{ $message }}</p>
+        @enderror
     </div>
 
     <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">

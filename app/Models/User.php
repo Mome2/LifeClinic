@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\DB;
 
 #[Table('users')]
 #[Guarded(['id'])]
-#[Fillable(['name_ar', 'name_en', 'username', 'email', 'phone', 'password', 'position_ar', 'position_en', 'position', 'is_active'])]
+#[Fillable(['name_ar', 'name_en', 'username', 'email', 'phone', 'password', 'position_ar', 'position_en', 'position', 'is_active', 'branch_id'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -104,6 +104,11 @@ class User extends Authenticatable
     public function preferences(): HasOne
     {
         return $this->hasOne(UserPreference::class);
+    }
+
+    public function branch(): BelongsTo
+    {
+        return $this->belongsTo(Branch::class);
     }
 
     public function specializations(): BelongsToMany

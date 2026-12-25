@@ -12,7 +12,7 @@ class StaffDashboard extends DashboardBase
             $this->stat('attendance_today', 'fa-solid fa-clock'),
             $this->stat('hours_month', 'fa-solid fa-hourglass'),
             $this->stat('low_stock', 'fa-solid fa-boxes-stacked'),
-            $this->stat('announcements', 'fa-solid fa-bullhorn'),
+            $this->stat('completed_sessions', 'fa-solid fa-circle-check'),
         ];
     }
 }

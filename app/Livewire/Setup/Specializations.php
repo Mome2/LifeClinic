@@ -13,6 +13,8 @@ class Specializations extends CrudPage
 
     protected string $title = 'pages.specializations';
 
+    protected array $required = ['name_ar', 'name_en'];
+
     protected array $searchIn = ['name_ar', 'name_en', 'slug'];
 
     protected function columns(): array

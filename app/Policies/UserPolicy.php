@@ -11,12 +11,12 @@ class UserPolicy extends ResourcePolicy
 
     public function view(User $user, Model $model): bool
     {
-        return $user->is($model) && parent::view($user, $model);
+        return parent::view($user, $model);
     }
 
     public function update(User $user, Model $model): bool
     {
-        return $user->is($model) && parent::update($user, $model);
+        return parent::update($user, $model);
     }
 
     public function delete(User $user, Model $model): bool

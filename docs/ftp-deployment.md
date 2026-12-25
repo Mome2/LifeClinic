@@ -65,3 +65,41 @@ The public `index.php` is adjusted only in the deployment package to load
 `@vite` remains unchanged: the workflow also deploys the built `public/build`
 assets and manifest in the application package. Production uploads are served
 from `htdocs/storage` without a Laravel storage symlink.
+
+## Clinic operations rollout
+
+Pushing to `FixedCodingStyle` starts an FTP deployment automatically. Do not
+push a release until the clinic has approved the change and a restorable backup
+of the production database and private application files has been verified.
+The workflow uploads code; it does not apply migrations or seed production
+data.
+
+Before enabling the new clinic workflows:
+
+1. Deploy to a staging host first and verify the patient evaluation-to-treatment
+   flow, reception queue, package use, lab-result access, payments, inventory
+   receipt, GPS attendance, Arabic/English UI, and role restrictions with
+   synthetic data.
+2. Before production, take and verify a backup of the existing database and
+   `LifeClinic/storage` (which contains private laboratory-result uploads).
+3. After the approved code upload, download that run's
+   `database-migrations.sql` artifact and import it into the existing database.
+   Do not import `database-initial.sql` into a populated clinic database.
+4. Run `php artisan db:seed --class='Database\Seeders\RbacSeeder' --force` and
+   then `php artisan db:seed --class='Database\Seeders\MenuItemSeeder' --force`
+   from the application directory. Review staff permissions before they use
+   the new pages; the seeders add permissions but do not decide which staff
+   roles should receive access.
+5. In clinic setup, configure each branch's latitude, longitude, and attendance
+   radius. Create the clinic's actual services, packages, clinicians,
+   insurance companies, and role permissions; the application does not seed
+   clinic-specific package or payer rules.
+6. Confirm the clinic's manual insurance-claim and payroll procedures, privacy
+   and retention requirements, and who is authorized to access clinical
+   records and lab files before real patient use.
+
+The application tracks insurance coverage, claim status, invoice payments,
+attendance, and payroll inputs, but it does not integrate with insurers or
+calculate insurer adjudication, payroll rules, or statutory deductions.
+Insurance visits-used counts are manually maintained. GPS geofencing validates
+reported browser coordinates and is not a tamper-proof attendance device.

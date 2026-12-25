@@ -1,4 +1,10 @@
 <div>
+    @if (session('status'))
+        <div role="status" class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
+            {{ session('status') }}
+        </div>
+    @endif
+
     <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 class="text-2xl font-bold text-[#102741]">{{ $pageTitle }}</h1>
 
@@ -44,6 +50,14 @@
 
                         <td class="whitespace-nowrap px-4 py-3 text-end">
                             <div class="inline-flex items-center gap-1">
+                                @if ($row['detailUrl'])
+                                    <a href="{{ $row['detailUrl'] }}" wire:navigate
+                                        title="{{ __('crud.action.open') }}" aria-label="{{ __('crud.action.open') }}"
+                                        class="flex size-8 items-center justify-center rounded-lg text-teal-700 transition hover:bg-teal-50">
+                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                    </a>
+                                @endif
+
                                 @if ($row['can']['view'])
                                     <button type="button" wire:click="openView({{ $row['id'] }})"
                                         title="{{ __('crud.action.view') }}" aria-label="{{ __('crud.action.view') }}"

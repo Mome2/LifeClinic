@@ -7,6 +7,8 @@ use App\Livewire\CrudPage;
 use App\Models\Branch;
 use App\Models\Patient;
 use App\Models\PrebuiltCondition;
+use App\Models\PatientVisit;
+use Illuminate\Database\Eloquent\Model;
 use Livewire\Attributes\Layout;
 
 #[Layout('app.layout')]
@@ -19,6 +21,8 @@ class Index extends CrudPage
     protected array $searchIn = ['name_ar', 'name_en', 'phone'];
 
     protected bool $branchScoped = true;
+
+    protected array $required = ['name_ar', 'phone', 'gender', 'date_of_birth', 'branch_id'];
 
     protected function columns(): array
     {
@@ -41,8 +45,23 @@ class Index extends CrudPage
             $this->text('current_medications'),
             $this->text('referral_source'),
             $this->text('referral_details'),
+            $this->select('origin_type', $this->options(['clinic', 'doctor_referral', 'insurance'])),
+            $this->text('referring_doctor_name'),
+            $this->text('referring_doctor_phone', 'tel'),
             $this->relation('branch_id', Branch::class),
             $this->toggle('is_active'),
         ];
+    }
+
+    protected function detailUrl(Model $record): ?string
+    {
+        if (! auth()->user()->can('viewAny', PatientVisit::class)) {
+            return null;
+        }
+
+        return route('app.patients.care', [
+            'locale' => app()->getLocale(),
+            'patient' => $record->getKey(),
+        ]);
     }
 }

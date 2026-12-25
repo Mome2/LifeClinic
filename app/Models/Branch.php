@@ -25,6 +25,9 @@ class Branch extends Model
         'phones',
         'whatsapp',
         'map_url',
+        'latitude',
+        'longitude',
+        'attendance_radius_m',
         'is_active',
         'sort_order',
     ];
@@ -32,10 +35,17 @@ class Branch extends Model
     protected $casts = [
         'phones' => 'array',
         'is_active' => 'boolean',
+        'latitude' => 'decimal:7',
+        'longitude' => 'decimal:7',
+        'attendance_radius_m' => 'integer',
     ];
 
     protected static function booted(): void
     {
+        static::creating(function (Branch $branch): void {
+            $branch->phones ??= [];
+        });
+
         static::deleting(function (Branch $branch) {
             if (! $branch->isForceDeleting() && Auth::check()) {
                 $branch->deleted_by = Auth::id();

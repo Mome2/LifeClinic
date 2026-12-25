@@ -26,6 +26,9 @@ use Illuminate\Support\Facades\Auth;
     'current_medications',
     'referral_source',
     'referral_details',
+    'origin_type',
+    'referring_doctor_name',
+    'referring_doctor_phone',
     'branch_id',
     'is_active',
 ])]
@@ -93,6 +96,21 @@ class Patient extends Model
         return $this->belongsTo(User::class, 'updated_by');
     }
 
+    public function visits(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PatientVisit::class);
+    }
+
+    public function packages(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PatientPackage::class);
+    }
+
+    public function insurances(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PatientInsurance::class);
+    }
+
     // Scopes
 
     public function scopeSearch(Builder $query, string $search): Builder
@@ -115,7 +133,7 @@ class Patient extends Model
 
     public function getAgeAttribute(): int
     {
-        return $this->date_of_birth->age;
+        return $this->date_of_birth?->age ?? 0;
     }
 
     public function getFullPhoneAttribute(): string

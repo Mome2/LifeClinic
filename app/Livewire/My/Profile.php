@@ -5,6 +5,9 @@ namespace App\Livewire\My;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use App\Models\UserPreference;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 #[Layout('app.layout')]
 class Profile extends Component
@@ -31,9 +34,43 @@ class Profile extends Component
         $this->locale = (string) ($preferences?->locale ?: app()->getLocale());
     }
 
-    /** TODO (next step): validate, store the photo, update user_preferences. */
     public function save(): void
     {
+        $validated = $this->validate([
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'whatsapp_phone' => ['nullable', 'string', 'max:20'],
+            'bio_ar' => ['nullable', 'string', 'max:5000'],
+            'bio_en' => ['nullable', 'string', 'max:5000'],
+            'locale' => ['required', Rule::in(array_keys(config('localization.languages', [])))],
+        ]);
+
+        $user = auth()->user();
+        $preferences = UserPreference::withTrashed()->firstOrNew(['user_id' => $user->id]);
+        if ($preferences->trashed()) {
+            $preferences->restore();
+        }
+
+        $oldPhoto = $preferences->profile_photo_path;
+        $path = $this->photo?->store('profiles', 'public');
+        if ($this->photo !== null && ! is_string($path)) {
+            throw new \RuntimeException('The profile photo could not be stored.');
+        }
+
+        $preferences->fill([
+            'whatsapp_phone' => $validated['whatsapp_phone'] ?? null,
+            'bio_ar' => $validated['bio_ar'] ?? null,
+            'bio_en' => $validated['bio_en'] ?? null,
+            'locale' => $validated['locale'],
+            'profile_photo_path' => $path ?? $oldPhoto,
+        ])->save();
+
+        if ($path !== null && $oldPhoto !== null) {
+            Storage::disk('public')->delete($oldPhoto);
+        }
+
+        $this->reset('photo');
+        session()->flash('status', __('my.profile.saved'));
+        $this->redirect(route('app.my.profile', ['locale' => $validated['locale']]), navigate: true);
     }
 
     public function render()
