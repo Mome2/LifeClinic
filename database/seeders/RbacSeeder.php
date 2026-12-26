@@ -94,7 +94,47 @@ class RbacSeeder extends Seeder
             'force_delete' => 'Purger',
         ];
 
-        DB::transaction(function () use ($actions, $resources, $roleSuffixes, $now): void {
+        $actionNamesAr = [
+            'read' => 'عرض',
+            'create' => 'إنشاء',
+            'update' => 'تعديل',
+            'delete' => 'حذف',
+            'restore' => 'استعادة',
+            'force_delete' => 'حذف نهائي',
+        ];
+
+        $resourceNamesAr = [
+            'users' => 'المستخدمين',
+            'user-preferences' => 'تفضيلات المستخدم',
+            'specializations' => 'التخصصات',
+            'branches' => 'الفروع',
+            'appointment-requests' => 'طلبات المواعيد',
+            'contact-messages' => 'رسائل التواصل',
+            'patients' => 'المرضى',
+            'prebuilt-conditions' => 'الحالات الجاهزة',
+            'service-categories' => 'تصنيفات الخدمات',
+            'services' => 'الخدمات',
+            'service-packages' => 'باقات الخدمات',
+            'clinic' => 'بيانات العيادة',
+            'menu-items' => 'عناصر القائمة',
+            'roles' => 'الأدوار',
+            'attendance-records' => 'سجلات الحضور',
+            'payroll' => 'الرواتب',
+            'invoices' => 'الفواتير',
+            'purchases' => 'المشتريات',
+            'consumables' => 'المستهلكات',
+            'reports' => 'التقارير',
+            'gallery' => 'معرض الصور',
+            'clinical-visits' => 'الزيارات الطبية',
+            'lab-orders' => 'طلبات التحاليل',
+            'insurance-companies' => 'شركات التأمين',
+            'patient-insurances' => 'تأمين المرضى',
+            'invoice-payments' => 'مدفوعات الفواتير',
+            'patient-packages' => 'باقات المرضى',
+            'purchase-items' => 'بنود المشتريات',
+        ];
+
+        DB::transaction(function () use ($actions, $resources, $roleSuffixes, $actionNamesAr, $resourceNamesAr, $now): void {
             // 1. Seed actions
             Action::query()->upsert(
                 array_map(fn(array $a) => $a + ['created_at' => $now, 'updated_at' => $now], $actions),
@@ -152,6 +192,8 @@ class RbacSeeder extends Seeder
 
                     $roleRows[] = [
                         'name' => $roleName,
+                        'name_en' => $roleName,
+                        'name_ar' => $actionNamesAr[$actionData['name']] . ' ' . $resourceNamesAr[$resourceData['slug']],
                         'slug' => $roleSlug,
                         'description' => "Allows {$actionData['name']} on {$resourceData['name']}",
                         'created_at' => $now,
@@ -168,7 +210,7 @@ class RbacSeeder extends Seeder
             Role::query()->upsert(
                 $roleRows,
                 ['slug'],
-                ['name', 'description', 'updated_at']
+                ['name', 'name_ar', 'name_en', 'description', 'updated_at']
             );
 
             // 5. Sync role_permissions
@@ -195,7 +237,12 @@ class RbacSeeder extends Seeder
             );
             Role::query()->updateOrCreate(
                 ['slug' => 'super-admin'],
-                ['name' => 'Super Admin', 'description' => 'Full access. Skips every permission check.'],
+                [
+                    'name' => 'Super Admin',
+                    'name_en' => 'Super Admin',
+                    'name_ar' => 'مدير النظام الأعلى',
+                    'description' => 'Full access. Skips every permission check.',
+                ],
             );
         });
     }

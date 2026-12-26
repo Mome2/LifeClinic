@@ -110,8 +110,9 @@ abstract class CrudPage extends Component
     /** Select filled from another table. */
     protected function relation(string $key, string $model, string $label = 'name', bool $localized = true): array
     {
-        $column = $localized ? $label . '_' . (app()->isLocale('ar') ? 'ar' : 'en') : $label;
+        $column = $this->relationLabelColumn($model, $label, $localized);
         $query = $model::query();
+        $table = (new $model)->getTable();
         $branch = app(CurrentBranch::class)->id();
 
         if ($model === \App\Models\Role::class && ! auth()->user()?->isSuperAdmin()) {
@@ -123,7 +124,7 @@ abstract class CrudPage extends Component
         }
 
         return $this->select($key, $query->orderBy($column)->pluck($column, 'id')->all())
-            + ['relation_table' => (new $model)->getTable()];
+            + ['relation_table' => $table];
     }
 
     /** Multi-select backed by a belongs-to-many relation on the model. */
@@ -134,8 +135,9 @@ abstract class CrudPage extends Component
         string $label = 'name',
         bool $localized = true,
     ): array {
-        $column = $localized ? $label . '_' . (app()->isLocale('ar') ? 'ar' : 'en') : $label;
+        $column = $this->relationLabelColumn($model, $label, $localized);
         $query = $model::query();
+        $table = (new $model)->getTable();
         $branch = app(CurrentBranch::class)->id();
 
         if ($model === \App\Models\Role::class && ! auth()->user()?->isSuperAdmin()) {
@@ -151,8 +153,31 @@ abstract class CrudPage extends Component
             'type' => 'multi-select',
             'options' => $query->orderBy($column)->pluck($column, 'id')->all(),
             'relation' => $relation,
-            'relation_table' => (new $model)->getTable(),
+            'relation_table' => $table,
         ];
+    }
+
+    private function relationLabelColumn(string $model, string $label, bool $localized): string
+    {
+        $table = (new $model)->getTable();
+        $columns = $localized
+            ? [
+                $label . '_' . (app()->isLocale('ar') ? 'ar' : 'en'),
+                $label . '_' . (app()->isLocale('ar') ? 'en' : 'ar'),
+                $label,
+            ]
+            : [$label];
+
+        foreach ($columns as $column) {
+            if (Schema::hasColumn($table, $column)) {
+                return $column;
+            }
+        }
+
+        throw new \InvalidArgumentException(
+            "No usable relationship label column was found for {$model} on table {$table}. Checked: "
+            . implode(', ', $columns),
+        );
     }
 
     /** @param list<string> $values */

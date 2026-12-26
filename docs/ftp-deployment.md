@@ -88,8 +88,9 @@ Before enabling the new clinic workflows:
 4. Run `php artisan db:seed --class='Database\Seeders\RbacSeeder' --force` and
    then `php artisan db:seed --class='Database\Seeders\MenuItemSeeder' --force`
    from the application directory. Review staff permissions before they use
-   the new pages; the seeders add permissions but do not decide which staff
-   roles should receive access.
+   the new pages; the RBAC seeder also refreshes built-in role names in English
+   and Arabic. The seeders add permissions but do not decide which staff roles
+   should receive access.
 5. In clinic setup, configure each branch's latitude, longitude, and attendance
    radius. Create the clinic's actual services, packages, clinicians,
    insurance companies, and role permissions; the application does not seed

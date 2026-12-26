@@ -28,17 +28,14 @@
         <nav class="flex-1 space-y-1 overflow-y-auto p-3" aria-label="{{ __('app.menu.main') }}">
             @foreach ($items as $item)
                 @if ($item['children'])
-                    <details class="group/item" {{ $item['active'] ? 'open' : '' }}>
-                        <summary @click="if (collapsed) { $event.preventDefault(); collapsed = false; }"
-                            title="{{ $item['label'] }}"
-                            class="flex cursor-pointer list-none items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white [&::-webkit-details-marker]:hidden">
+                    <section class="pt-2">
+                        <div title="{{ $item['label'] }}"
+                            class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-slate-200">
                             <i class="{{ $item['icon'] }} w-5 shrink-0 text-center" aria-hidden="true"></i>
-                            <span class="flex-1 truncate">{{ $item['label'] }}</span>
-                            <i class="fa-solid fa-chevron-down text-xs transition group-open/item:rotate-180"
-                                aria-hidden="true"></i>
-                        </summary>
+                            <span class="truncate">{{ $item['label'] }}</span>
+                        </div>
 
-                        <div class="mt-1 space-y-1 ps-8">
+                        <div class="space-y-1 ps-8">
                             @foreach ($item['children'] as $child)
                                 <a href="{{ $child['url'] }}" wire:navigate @class([
                                     'block truncate rounded-lg px-3 py-1.5 text-sm transition',
@@ -50,7 +47,7 @@
                                 </a>
                             @endforeach
                         </div>
-                    </details>
+                    </section>
                 @else
                     <a href="{{ $item['url'] }}" wire:navigate title="{{ $item['label'] }}"
                         @class([

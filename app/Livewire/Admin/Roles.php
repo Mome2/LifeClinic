@@ -14,9 +14,9 @@ class Roles extends CrudPage
 
     protected string $title = 'pages.roles';
 
-    protected array $searchIn = ['name', 'slug'];
+    protected array $searchIn = ['name_ar', 'name_en', 'slug'];
 
-    protected array $required = ['name', 'slug'];
+    protected array $required = ['name_ar', 'name_en', 'slug'];
 
     protected function fields(): array
     {
@@ -29,7 +29,8 @@ class Roles extends CrudPage
             ->all();
 
         return [
-            $this->text('name'),
+            $this->text('name_ar'),
+            $this->text('name_en'),
             $this->text('slug'),
             $this->textarea('description'),
             [
@@ -44,7 +45,7 @@ class Roles extends CrudPage
 
     protected function columns(): array
     {
-        return ['name', 'slug', 'description'];
+        return ['name_ar', 'name_en', 'slug', 'description'];
     }
 
 }
