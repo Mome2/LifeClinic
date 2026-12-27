@@ -12,8 +12,10 @@ return new class extends Migration
             $table->id();
             $table->string('patient_name', 120);
             $table->string('phone', 25);
+            $table->string('whatsapp', 25)->nullable();
             $table->string('service', 80);
             $table->date('date');
+            $table->time('time');
             $table->foreignId('branch_id')->constrained('branches');
             $table->text('message')->nullable();
             $table->string('status', 20)->default('pending')->index();

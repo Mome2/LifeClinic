@@ -22,7 +22,7 @@ class AppointmentRequests extends CrudPage
 
     protected function columns(): array
     {
-        return ['patient_name', 'phone', 'service', 'date', 'status'];
+        return ['patient_name', 'phone', 'whatsapp', 'service', 'date', 'time', 'status'];
     }
 
     protected function fields(): array
@@ -30,8 +30,10 @@ class AppointmentRequests extends CrudPage
         return [
             $this->text('patient_name'),
             $this->text('phone', 'tel'),
+            $this->text('whatsapp', 'tel'),
             $this->text('service'),
             $this->date('date'),
+            $this->time('time'),
             $this->relation('branch_id', Branch::class),
             $this->select('status', $this->options(['pending', 'confirmed', 'cancelled'])),
             $this->textarea('message'),

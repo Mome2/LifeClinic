@@ -91,6 +91,7 @@
 
                             {{-- Branch Phone Numbers --}}
                             @foreach ($branches as $branch)
+                                {{ $branch->name }} <br>
                                 @foreach ($branch->phones as $phone)
                                     <li class="flex flex-wrap items-center gap-x-2 gap-y-1">
                                         @if ($branch->whatsapp === $phone)
@@ -128,7 +129,9 @@
                                             aria-hidden="true"></i>
                                         <a href="{{ $branch->map_url }}" target="_blank" rel="noopener noreferrer"
                                             class="inline-flex items-center gap-2 break-words text-sm font-bold text-slate-200 transition hover:text-teal-300">
-                                            <span>{{ $branch->address }}</span>
+                                            <span>{{ $branch->address }} <br> {{ __('public.contact.directions') }}
+                                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"
+                                                    aria-hidden="true"></i></span>
                                         </a>
                                     </li>
                                 @endif

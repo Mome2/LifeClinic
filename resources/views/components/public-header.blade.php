@@ -1,6 +1,6 @@
 <header {{ $attributes->class(['sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur']) }}>
     <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        <a href="{{ $homeUrl }}" class="flex items-center gap-3">
+        <a href="{{ route('public.home', ['locale' => app()->getLocale()]) }}" class="flex items-center gap-3">
             <img src="{{ asset('lifeclinic-mark.svg') }}" alt="Life Clinic" class="h-9 w-9">
 
             <div>
@@ -64,7 +64,8 @@
                             <x-locale-switcher />
 
                             @guest
-                                <a href="{{ $loginUrl }}" title="{{ __('public.nav.employee_login_hint') }}"
+                                <a href="{{ route('login', ['locale' => app()->getLocale()]) }}"
+                                    title="{{ __('public.nav.employee_login_hint') }}"
                                     class="inline-flex items-center gap-1.5 rounded-lg bg-[#102741] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1b3b60]">
                                     <i class="fa-solid fa-lock text-xs" aria-hidden="true"></i>
                                     <span>{{ __('public.nav.employee_login') }}</span>
@@ -72,12 +73,18 @@
                             @endguest
 
                             @auth
-                                <form method="POST" action="{{ $logoutUrl }}">
+                                <form method="POST" action="{{ route('logout', ['locale' => app()->getLocale()]) }}">
                                     @csrf
+                                    <a href="{{ route('app', ['locale' => app()->getLocale()]) }}"
+                                        class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#102741] px-4 py-2 text-sm font-semibold text-white shadow-sm transition transition-colors hover:bg-[#1b3b60]">
 
+                                        {{ __('public.footer.dashboard') }}
+                                        <i class="fa-solid fa-arrow-right text-sm rtl:rotate-180" aria-hidden="true"></i>
+                                    </a>
                                     <button type="submit" title="{{ __('public.nav.employee_logout_hint') }}"
                                         class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700">
-                                        <i class="fa-solid fa-right-from-bracket text-xs" aria-hidden="true"></i>
+                                        <i class="fa-solid fa-right-from-bracket rtl:rotate-y-180 text-xs"
+                                            aria-hidden="true"></i>
                                         <span>{{ __('public.nav.employee_logout') }}</span>
                                     </button>
                                 </form>

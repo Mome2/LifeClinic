@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Table('prebuilt_conditions')]
@@ -31,9 +31,9 @@ class PrebuiltCondition extends Model
 
     // Relationships
 
-    public function patients(): HasMany
+    public function patient(): BelongsToMany
     {
-        return $this->hasMany(Patient::class, 'condition_id');
+        return $this->belongsToMany(Patient::class, 'patient_prebuilts')->withTimestamps();
     }
 
     // Scopes

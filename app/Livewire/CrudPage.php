@@ -96,6 +96,11 @@ abstract class CrudPage extends Component
         return $this->text($key, 'date');
     }
 
+    protected function time(string $key): array
+    {
+        return $this->text($key, 'time');
+    }
+
     protected function toggle(string $key): array
     {
         return $this->text($key, 'toggle');
@@ -176,14 +181,14 @@ abstract class CrudPage extends Component
 
         throw new \InvalidArgumentException(
             "No usable relationship label column was found for {$model} on table {$table}. Checked: "
-            . implode(', ', $columns),
+                . implode(', ', $columns),
         );
     }
 
     /** @param list<string> $values */
     protected function options(array $values): array
     {
-        return collect($values)->mapWithKeys(fn (string $v) => [$v => __("crud.option.{$v}")])->all();
+        return collect($values)->mapWithKeys(fn(string $v) => [$v => __("crud.option.{$v}")])->all();
     }
 
     // ------------------------------------------------------------ listing
@@ -219,7 +224,7 @@ abstract class CrudPage extends Component
             });
         }
 
-        return $query->latest('id')->paginate(15)->through(fn (Model $record) => $this->row($record));
+        return $query->latest('id')->paginate(15)->through(fn(Model $record) => $this->row($record));
     }
 
     protected function row(Model $record): array
@@ -230,7 +235,7 @@ abstract class CrudPage extends Component
             'id' => $record->getKey(),
             'trashed' => $trashed,
             'detailUrl' => $this->detailUrl($record),
-            'cells' => array_map(fn (string $column) => $this->cell($record, $column), $this->columns()),
+            'cells' => array_map(fn(string $column) => $this->cell($record, $column), $this->columns()),
             'can' => [
                 'view' => ! $trashed && $this->allows('view', $record),
                 'update' => ! $trashed && $this->allows('update', $record),
@@ -321,7 +326,7 @@ abstract class CrudPage extends Component
     private function emptyForm(): array
     {
         return collect($this->fields())
-            ->mapWithKeys(fn (array $f) => [
+            ->mapWithKeys(fn(array $f) => [
                 $f['key'] => $f['default'] ?? match ($f['type']) {
                     'toggle' => true,
                     'multi-select' => [],
@@ -366,8 +371,8 @@ abstract class CrudPage extends Component
         $fieldDefinitions = collect($this->fields())->keyBy('key');
         $attributes = collect($validated['form'])
             ->only(array_column($this->fields(), 'key'))
-            ->reject(fn ($value, string $key) => $fieldDefinitions[$key]['type'] === 'multi-select')
-            ->map(fn ($value) => $value === '' ? null : $value)
+            ->reject(fn($value, string $key) => $fieldDefinitions[$key]['type'] === 'multi-select')
+            ->map(fn($value) => $value === '' ? null : $value)
             ->all();
         $modelClass = $this->model;
         $columns = collect(Schema::getColumns((new $modelClass)->getTable()))->keyBy('name');
@@ -474,7 +479,7 @@ abstract class CrudPage extends Component
 
         return view('livewire.crud.page', [
             'pageTitle' => __($this->title),
-            'headings' => array_map(fn (string $c) => __("crud.field.{$c}"), $this->columns()),
+            'headings' => array_map(fn(string $c) => __("crud.field.{$c}"), $this->columns()),
             'rows' => $this->rows,
             'can' => ['create' => $this->allows('create')],
             'hasTrash' => $this->usesSoftDeletes(),
@@ -491,8 +496,8 @@ abstract class CrudPage extends Component
     private function fieldList(): array
     {
         return collect($this->fieldDefinitions())
-            ->reject(fn (array $f) => $this->mode === 'view' && $f['type'] === 'password')
-            ->map(fn (array $f) => $f + ['label' => __("crud.field.{$f['key']}")])
+            ->reject(fn(array $f) => $this->mode === 'view' && $f['type'] === 'password')
+            ->map(fn(array $f) => $f + ['label' => __("crud.field.{$f['key']}")])
             ->values()
             ->all();
     }

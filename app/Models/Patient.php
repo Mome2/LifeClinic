@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Auth;
 
@@ -76,9 +78,9 @@ class Patient extends Model
 
     // Relationships
 
-    public function condition(): BelongsTo
+    public function condition(): BelongsToMany
     {
-        return $this->belongsTo(PrebuiltCondition::class, 'condition_id');
+        return $this->belongsToMany(PrebuiltCondition::class, 'patient_prebuilts')->withTimestamps();
     }
 
     public function deletedBy(): BelongsTo
@@ -96,17 +98,17 @@ class Patient extends Model
         return $this->belongsTo(User::class, 'updated_by');
     }
 
-    public function visits(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function visits(): HasMany
     {
         return $this->hasMany(PatientVisit::class);
     }
 
-    public function packages(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function packages(): HasMany
     {
         return $this->hasMany(PatientPackage::class);
     }
 
-    public function insurances(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function insurances(): HasMany
     {
         return $this->hasMany(PatientInsurance::class);
     }

@@ -40,7 +40,7 @@ class Index extends CrudPage
             $this->date('date_of_birth'),
             $this->text('address'),
             $this->text('job_title'),
-            $this->relation('condition_id', PrebuiltCondition::class),
+            $this->multiRelation('condition_id', 'conditions', PrebuiltCondition::class),
             $this->text('medical_condition'),
             $this->text('current_medications'),
             $this->text('referral_source'),

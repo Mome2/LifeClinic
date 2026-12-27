@@ -1,9 +1,6 @@
 <?php
-//routes/web.php
 
 use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Auth\LogoutController;
-use App\Http\Controllers\Auth\PasswordChangeController;
 use App\Http\Controllers\FallbackRedirectController;
 use App\Http\Controllers\Localization\LocaleSwitchingController;
 use App\Http\Controllers\Public\POST\AppointmentRequestController as PublicAppointmentRequestController;
@@ -16,9 +13,6 @@ use App\Http\Controllers\Public\GET\GallaryPageController as PublicGallaryPageCo
 use App\Http\Controllers\Public\GET\PrivacyPageController as PublicPrivacyPageController;
 use App\Http\Controllers\Public\GET\TermsPageController as PublicTermsPageController;
 use App\Http\Controllers\Public\GET\ContactPageController as PublicContactPageController;
-use App\Livewire\AppHomePage;
-use App\Livewire\Patients\Index as PatientsIndexPage;
-use App\Models\Patient;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('{locale}')
@@ -36,12 +30,12 @@ Route::prefix('{locale}')
             Route::get('/contact', PublicContactPageController::class)->name('contact');
         });
 
-        Route::post('/contact-request', PublicContactMessageController::class)->middleware('throttle:5,1')->name('contact.store');
-        Route::post('/appointment-request', PublicAppointmentRequestController::class)->middleware('throttle:5,1')->name('appointment.store');
+        Route::post('/contact-request', PublicContactMessageController::class)->middleware('throttle:2,1')->name('contact.store');
+        Route::post('/appointment-request', PublicAppointmentRequestController::class)->middleware('throttle:2,1')->name('appointment.store');
 
         Route::middleware('guest')->group(function () {
             Route::view('/login', 'auth.login');
-            Route::post('/login', LoginController::class)->name('login');
+            Route::post('/login', LoginController::class)->middleware('throttle:2,1')->name('login');
         });
 
         Route::middleware(['auth', 'FixAuthURLs', 'menu.access'])->prefix('app')->group(base_path('routes/app.php'));
@@ -50,5 +44,5 @@ Route::prefix('{locale}')
         Route::redirect('/index', '/')->name('index.redirect');
     });
 
-Route::post('/locale-switcher', LocaleSwitchingController::class)->name('locale.switcher');
+Route::post('/locale-switcher', LocaleSwitchingController::class)->middleware('throttle:5,1')->name('locale.switcher');
 Route::fallback(FallbackRedirectController::class)->name('fallback');

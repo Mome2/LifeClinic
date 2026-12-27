@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\PublicAppointmentRequest;
 use App\Models\Service;
 use App\Models\ServicePackage;
 use App\Rules\Turnstile;
@@ -12,6 +13,17 @@ use Illuminate\Support\Carbon;
 
 class StoreAppointmentRequestPOST extends FormRequest
 {
+    public const ALLOWED_TIME_SLOTS = [
+        '16:00:00',
+        '17:00:00',
+        '18:00:00',
+        '19:00:00',
+        '20:00:00',
+        '21:00:00',
+        '22:00:00',
+    ];
+
+    public const MAX_PER_SLOT = 5;
     public function authorize(): bool
     {
         return true;
@@ -29,6 +41,13 @@ class StoreAppointmentRequestPOST extends FormRequest
 
             'phone' => [
                 'required',
+                'string',
+                'max:25',
+                'regex:/^[0-9+()\s-]{8,25}$/',
+            ],
+
+            'whatsapp' => [
+                'nullable',
                 'string',
                 'max:25',
                 'regex:/^[0-9+()\s-]{8,25}$/',
@@ -63,6 +82,11 @@ class StoreAppointmentRequestPOST extends FormRequest
                 'date',
                 'after_or_equal:today',
             ],
+            'time' => [
+                'required',
+                'string',
+                Rule::in(self::ALLOWED_TIME_SLOTS),
+            ],
 
             'branch_id' => [
                 'required',
@@ -93,21 +117,34 @@ class StoreAppointmentRequestPOST extends FormRequest
         return parent::getRedirectUrl() . '#booking-section';
     }
 
+
     public function after(): array
     {
         return [
             function (Validator $validator): void {
                 $date = $this->input('date');
+                $branchId = $this->input('branch_id');
+                $time = $this->input('time');
 
-                if (
-                    is_string($date) &&
-                    strtotime($date) !== false &&
-                    Carbon::parse($date)->isFriday()
-                ) {
-                    $validator->errors()->add(
-                        'date',
-                        __('public.booking.closed_day')
-                    );
+                if (is_string($date) && strtotime($date) !== false) {
+                    $parsed = Carbon::parse($date);
+
+                    if ($parsed->isFriday()) {
+                        $validator->errors()->add('date', __('public.booking.closed_day'));
+                    }
+
+                    if ($branchId && in_array($time, self::ALLOWED_TIME_SLOTS, true)) {
+                        $booked = PublicAppointmentRequest::query()
+                            ->where('branch_id', $branchId)
+                            ->whereDate('date', $parsed->toDateString())
+                            ->where('time', $time)
+                            ->whereNotIn('status', ['cancelled', 'rejected'])
+                            ->count();
+
+                        if ($booked >= self::MAX_PER_SLOT) {
+                            $validator->errors()->add('time', __('public.booking.slot_full'));
+                        }
+                    }
                 }
             },
         ];

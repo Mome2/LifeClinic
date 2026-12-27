@@ -7,12 +7,6 @@ use Illuminate\View\Component;
 
 class PublicHeader extends Component
 {
-    public string $homeUrl;
-
-    public string $loginUrl;
-
-    public string $logoutUrl;
-
     public array $navItems;
 
     private const NAVIGATION_ITEMS = [
@@ -44,18 +38,6 @@ class PublicHeader extends Component
 
     public function __construct()
     {
-        $this->homeUrl = route('public.home', [
-            'locale' => app()->getLocale(),
-        ]);
-
-        $this->loginUrl = route('login', [
-            'locale' => app()->getLocale(),
-        ]);
-
-        $this->logoutUrl = route('logout', [
-            'locale' => app()->getLocale(),
-        ]);
-
         $this->navItems = $this->getNavigationItems();
     }
 

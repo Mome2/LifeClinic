@@ -32,11 +32,12 @@
                             <span>{{ $errors->first() }}</span>
                         </div>
                     @endif
+
                     <form id="appointment-request-form" method="POST" action="{{ $action ?? request()->url() }}"
                         class="space-y-5">
                         @csrf
 
-                        <div class="grid gap-5 sm:grid-cols-2">
+                        <div class="grid gap-5 sm:grid-cols-3">
                             <div>
                                 <label for="patient_name" class="block text-sm font-semibold text-[#102741]">
                                     {{ __('public.booking.fields.name') }} <span class="text-red-500">*</span>
@@ -62,6 +63,20 @@
                                     class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-teal-600 focus:outline-none">
 
                                 @error('phone')
+                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label for="patient_whatsapp" class="block text-sm font-semibold text-[#102741]">
+                                    {{ __('public.booking.fields.whatsapp') }}
+                                </label>
+
+                                <input type="tel" id="patient_whatsapp" name="whatsapp" value="{{ old('whatsapp') }}"
+                                    maxlength="25" dir="ltr" autocomplete="tel" placeholder="01XXXXXXXXX"
+                                    class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-teal-600 focus:outline-none">
+
+                                @error('whatsapp')
                                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                                 @enderror
                             </div>
@@ -101,7 +116,7 @@
                             @enderror
                         </div>
 
-                        <div class="grid gap-5 sm:grid-cols-2">
+                        <div class="grid gap-5 sm:grid-cols-3">
                             <div>
                                 <label for="booking_branch" class="block text-sm font-semibold text-[#102741]">
                                     {{ __('public.booking.fields.branch') }} <span class="text-red-500">*</span>
@@ -138,6 +153,34 @@
                                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                                 @enderror
                             </div>
+
+                            <div>
+                                <label for="booking_time" class="block text-sm font-semibold text-[#102741]">
+                                    {{ __('public.booking.fields.time') }} <span class="text-red-500">*</span>
+                                </label>
+
+                                <select id="booking_time" name="time" required
+                                    class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-teal-600 focus:outline-none">
+                                    <option value="">
+                                        {{ __('public.booking.fields.time_placeholder') }}
+                                    </option>
+
+                                    @for ($hour = 16; $hour <= 22; $hour++)
+                                        @php
+                                            $value = sprintf('%02d:00:00', $hour);
+                                            $hour12 = $hour % 12 ?: 12;
+                                            $label = "{$hour12} " . __('public.booking.hour_pm');
+                                        @endphp
+                                        <option value="{{ $value }}" @selected(old('time') === $value)>
+                                            {{ $label }}
+                                        </option>
+                                    @endfor
+                                </select>
+
+                                @error('time')
+                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
                         </div>
 
                         <div>
@@ -168,6 +211,48 @@
                 </div>
             </div>
         </section>
+
+        <script>
+            (() => {
+                const slotCounts = @json($slotCounts ?? []);
+                const maxPerSlot = 5;
+
+                const branchEl = document.getElementById('booking_branch');
+                const dateEl = document.getElementById('booking_date');
+                const timeEl = document.getElementById('booking_time');
+                if (!branchEl || !dateEl || !timeEl) return;
+
+                const labels = new Map(
+                    Array.from(timeEl.options).map(o => [o.value, o.textContent.trim()])
+                );
+
+                const syncSlots = () => {
+                    const branchId = branchEl.value;
+                    const date = dateEl.value;
+
+                    Array.from(timeEl.options).forEach(opt => {
+                        if (!opt.value) return;
+                        const base = labels.get(opt.value) ?? opt.value;
+
+                        if (!branchId || !date) {
+                            opt.disabled = false;
+                            opt.textContent = base;
+                            return;
+                        }
+
+                        const full = (slotCounts[`${date}|${branchId}|${opt.value}`] ?? 0) >= maxPerSlot;
+                        opt.disabled = full;
+                        opt.textContent = full ? `${base} — Full` : base;
+                        if (full && timeEl.value === opt.value) timeEl.value = '';
+                    });
+                };
+
+                branchEl.addEventListener('change', syncSlots);
+                dateEl.addEventListener('change', syncSlots);
+                syncSlots();
+            })();
+        </script>
+
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     @endguest
 </div>

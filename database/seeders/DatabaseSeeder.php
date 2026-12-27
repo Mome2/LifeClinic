@@ -104,25 +104,6 @@ class DatabaseSeeder extends Seeder
                 ]
             );
         }
-        Branch::query()->firstOrCreate(
-            ['name_en' => 'Vodafone Square Branch'],
-            [
-                'name_ar' => 'عيادة ميدان فودافون (المقر الرئيسي)',
-                'name_en' => 'Vodafone Square Branch',
-                'address_ar' => 'السادس من اكتوبر ميدان فودافون شارع المحور الكفراوي مول انفنتي الدور التانى مكتب c33 اعلي معرض رنين المفروشات',
-                'address_en' => '6th of October, Vodafone Square, Mehwar El Kafrrawy Street, Infinity Mall, 2nd Floor, Office C33, above Raneen Furniture Showroom',
-                'hours_ar' => '٠٤:٠٠ مساءً – ١٠:٠٠ مساءً',
-                'hours_en' => '04:00 PM – 10:00 PM',
-                'phones' => [
-                    '+201152577753',
-                    '+201033592577',
-                ],
-                'whatsapp' => '+201152577753',
-                'map_url' => 'https://maps.app.goo.gl/ChMGATzjERU6Voy19',
-                'is_active' => true,
-                'sort_order' => 1,
-            ]
-        );
 
         Branch::query()->firstOrCreate(
             ['name_en' => 'Dolce Street Branch'],
@@ -141,6 +122,26 @@ class DatabaseSeeder extends Seeder
                 'map_url' => 'https://maps.app.goo.gl/6qZqqi1spo9FLspZ8',
                 'is_active' => true,
                 'sort_order' => 2,
+            ]
+        );
+
+        Branch::query()->firstOrCreate(
+            ['name_en' => 'Vodafone Square Branch'],
+            [
+                'name_ar' => 'عيادة ميدان فودافون (المقر الرئيسي)',
+                'name_en' => 'Vodafone Square Branch',
+                'address_ar' => 'السادس من اكتوبر ميدان فودافون شارع المحور الكفراوي مول انفنتي الدور التانى مكتب c33 اعلي معرض رنين المفروشات',
+                'address_en' => '6th of October, Vodafone Square, Mehwar El Kafrrawy Street, Infinity Mall, 2nd Floor, Office C33, above Raneen Furniture Showroom',
+                'hours_ar' => '٠٤:٠٠ مساءً – ١٠:٠٠ مساءً',
+                'hours_en' => '04:00 PM – 10:00 PM',
+                'phones' => [
+                    '+201152577753',
+                    '+201033592577',
+                ],
+                'whatsapp' => '+201152577753',
+                'map_url' => 'https://maps.app.goo.gl/ChMGATzjERU6Voy19',
+                'is_active' => true,
+                'sort_order' => 1,
             ]
         );
         $this->call([RbacSeeder::class, MenuItemSeeder::class]);
