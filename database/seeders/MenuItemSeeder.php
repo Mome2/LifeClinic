@@ -14,7 +14,6 @@ class MenuItemSeeder extends Seeder
 
         $care = $this->group('رعاية المرضى', 'Patient care', 'fa-solid fa-hand-holding-medical', 2);
         $this->item('app.patients.index', 'كل المرضى', 'All patients', null, 1, 'patients', $care);
-        $this->item('app.prebuilt-conditions.index', 'الحالات الجاهزة', 'Prebuilt conditions', null, 2, 'prebuilt-conditions', $care);
 
         $reception = $this->group('الاستقبال', 'Reception', 'fa-solid fa-bell-concierge', 3);
         $this->item('app.appointment-requests.index', 'طلبات المواعيد', 'Appointment requests', null, 1, 'appointment-requests', $reception);

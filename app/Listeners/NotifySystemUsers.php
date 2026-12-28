@@ -19,7 +19,6 @@ use App\Models\PatientInsurance;
 use App\Models\PatientPackage;
 use App\Models\PatientVisit;
 use App\Models\PayrollRecord;
-use App\Models\PrebuiltCondition;
 use App\Models\PublicAppointmentRequest;
 use App\Models\PublicContactMessage;
 use App\Models\Purchase;
@@ -50,7 +49,6 @@ class NotifySystemUsers
         PublicAppointmentRequest::class => ['resource' => 'appointment-requests', 'route' => 'app.appointment-requests.index'],
         PublicContactMessage::class => ['resource' => 'contact-messages', 'route' => 'app.contact-messages.index'],
         Patient::class => ['resource' => 'patients', 'route' => 'app.patients.index'],
-        PrebuiltCondition::class => ['resource' => 'prebuilt-conditions', 'route' => 'app.prebuilt-conditions.index'],
         ServiceCategory::class => ['resource' => 'service-categories', 'route' => 'app.service-categories.index'],
         Service::class => ['resource' => 'services', 'route' => 'app.services.index'],
         ServicePackage::class => ['resource' => 'service-packages', 'route' => 'app.service-packages.index'],

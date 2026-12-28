@@ -50,7 +50,6 @@ use App\Models\PayrollRecord;
 use App\Models\Purchase;
 use App\Models\PurchaseItem;
 use App\Models\InventoryItem;
-use App\Models\PrebuiltCondition;
 use App\Models\PublicAppointmentRequest;
 use App\Models\PublicContactMessage;
 use App\Models\Role;
@@ -67,7 +66,6 @@ Route::get('/', AppHomePage::class)->name('app');
 Route::get('/patients', PatientsIndex::class)->name('app.patients.index')->can('viewAny', Patient::class);
 Route::get('/patients/{patient}/care', PatientCare::class)->name('app.patients.care')
     ->can('viewAny', PatientVisit::class)->can('view', Patient::class);
-Route::get('/patients/conditions', PatientsConditions::class)->name('app.prebuilt-conditions.index')->can('viewAny', PrebuiltCondition::class);
 
 // Reception
 Route::get('/appointment-requests', ReceptionAppointmentRequests::class)->name('app.appointment-requests.index')->can('viewAny', PublicAppointmentRequest::class);

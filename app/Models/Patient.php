@@ -22,7 +22,6 @@ use Illuminate\Support\Facades\Auth;
     'date_of_birth',
     'address',
     'job_title',
-    'condition_id',
     'medical_condition',
     'medical_procedures',
     'current_medications',
@@ -77,11 +76,6 @@ class Patient extends Model
     }
 
     // Relationships
-
-    public function condition(): BelongsToMany
-    {
-        return $this->belongsToMany(PrebuiltCondition::class, 'patient_prebuilts')->withTimestamps();
-    }
 
     public function deletedBy(): BelongsTo
     {

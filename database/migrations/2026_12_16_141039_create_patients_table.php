@@ -8,15 +8,6 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('prebuilt_conditions', function (Blueprint $table) {
-            $table->id();
-            $table->string('name_ar', 150)->index();
-            $table->string('name_en', 150)->nullable();
-            $table->boolean('is_active')->default(true)->index();
-            $table->timestampsTz();
-            $table->softDeletesTz();
-        });
-
         Schema::create('patients', function (Blueprint $table) {
             $table->id();
             $table->string('name_ar', 150);
@@ -65,7 +56,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('prebuilt_conditions');
         Schema::dropIfExists('patient_visits');
         Schema::dropIfExists('patients');
     }
