@@ -197,6 +197,15 @@
                             @enderror
                         </div>
 
+                        <label for="is_insurance_patient"
+                            class="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-[#102741]">
+                            <input type="hidden" name="is_insurance_patient" value="0">
+                            <input type="checkbox" id="is_insurance_patient" name="is_insurance_patient" value="1"
+                                @checked(old('is_insurance_patient') == 1)
+                                class="size-5 rounded border-slate-300 text-teal-600 focus:ring-teal-600">
+                            {{ __('public.booking.fields.insurance_patient') }}
+                        </label>
+
                         <x-turnstile class="mt-5" />
 
                         @error('cf-turnstile-response')

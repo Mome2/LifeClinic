@@ -133,9 +133,3 @@ jobs:
           local-dir: deploy/htdocs/
           exclude: |
             **/.git*
-      - name: Upload SQL artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: lifeclinic-database-sql-${{ github.sha }}
-          path: artifacts/*.sql
-          if-no-files-found: error

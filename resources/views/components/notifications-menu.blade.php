@@ -4,10 +4,10 @@
             class="relative flex size-9 cursor-pointer list-none items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-[#102741] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/30 [&::-webkit-details-marker]:hidden">
             <i class="fa-solid fa-bell text-sm" aria-hidden="true"></i>
 
-            @if (($unreadCount ?? 0) > 0)
-                <span
-                    class="absolute -end-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-teal-600 px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white">
-                    {{ $unreadCount > 99 ? '99+' : $unreadCount }}
+            @if ($unreadCount > 0)
+                <span class="absolute -end-0.5 -top-0.5 flex size-3" aria-label="{{ __('app.notifications.unread') }}">
+                    <span class="absolute inline-flex size-full animate-ping rounded-full bg-red-400 opacity-75"></span>
+                    <span class="relative inline-flex size-3 rounded-full border-2 border-white bg-red-600"></span>
                 </span>
             @endif
         </summary>
@@ -21,14 +21,14 @@
                     <h2 class="text-sm font-semibold text-[#102741]">
                         {{ __('app.nav.notifications') }}
                     </h2>
-                    @if (($unreadCount ?? 0) > 0)
+                    @if ($unreadCount > 0)
                         <span class="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-700">
                             {{ $unreadCount }}
                         </span>
                     @endif
                 </div>
 
-                @if (($unreadCount ?? 0) > 0)
+                @if ($unreadCount > 0)
                     <form method="POST"
                         action="{{ route('notifications.read-all', ['locale' => app()->getLocale()]) }}">
                         @csrf
@@ -42,51 +42,47 @@
 
             {{-- Scrollable list --}}
             <div class="max-h-80 divide-y divide-slate-100 overflow-y-auto overscroll-contain">
-                @forelse ($notifications ?? [] as $item)
+                @forelse ($notifications as $item)
                     @php($isUnread = empty($item['read_at']))
-                    <a href="{{ $item['url'] ?? '#' }}" @class([
-                        'group/item flex items-start gap-3 px-4 py-3 text-start transition',
-                        'bg-teal-50/45 hover:bg-teal-50/80' => $isUnread,
-                        'hover:bg-slate-50' => !$isUnread,
-                    ])>
-                        <span @class([
-                            'mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full text-xs',
-                            'bg-teal-600/10 text-teal-700' => ($item['type'] ?? 'info') === 'success',
-                            'bg-amber-500/10 text-amber-700' => ($item['type'] ?? 'info') === 'warning',
-                            'bg-[#102741]/10 text-[#102741]' => !in_array($item['type'] ?? 'info', [
-                                'success',
-                                'warning',
-                            ]),
+                    <form method="POST"
+                        action="{{ route('notifications.open', ['locale' => app()->getLocale(), 'notification' => $item['id']]) }}">
+                        @csrf
+                        <button type="submit" @class([
+                            'group/item flex w-full items-start gap-3 px-4 py-3 text-start transition',
+                            'bg-teal-50/45 hover:bg-teal-50/80' => $isUnread,
+                            'hover:bg-slate-50' => !$isUnread,
                         ])>
-                            <i class="fa-solid {{ $item['icon'] ?? 'fa-circle-info' }}" aria-hidden="true"></i>
-                        </span>
+                            <span @class([
+                                'mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full text-xs',
+                                'bg-amber-500/10 text-amber-700' => $item['tone'] === 'warning',
+                                'bg-[#102741]/10 text-[#102741]' => $item['tone'] !== 'warning',
+                            ])>
+                                <i class="fa-solid {{ $item['icon'] }}" aria-hidden="true"></i>
+                            </span>
 
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-start justify-between gap-2">
-                                <p @class([
-                                    'truncate text-xs leading-5',
-                                    'font-semibold text-[#102741]' => $isUnread,
-                                    'font-medium text-slate-700' => !$isUnread,
-                                ])>
-                                    {{ $item['title'] }}
-                                </p>
-                                @if ($isUnread)
-                                    <span class="mt-1.5 size-2 shrink-0 rounded-full bg-teal-600"
-                                        aria-hidden="true"></span>
-                                @endif
-                            </div>
-
-                            @if (!empty($item['body']))
-                                <p class="mt-0.5 line-clamp-2 text-[11px] leading-4 text-slate-500">
+                            <span class="min-w-0 flex-1">
+                                <span class="flex items-start justify-between gap-2">
+                                    <span @class([
+                                        'truncate text-xs leading-5',
+                                        'font-semibold text-[#102741]' => $isUnread,
+                                        'font-medium text-slate-700' => !$isUnread,
+                                    ])>
+                                        {{ $item['title'] }}
+                                    </span>
+                                    @if ($isUnread)
+                                        <span class="mt-1.5 size-2 shrink-0 rounded-full bg-teal-600"
+                                            aria-hidden="true"></span>
+                                    @endif
+                                </span>
+                                <span class="mt-0.5 block line-clamp-2 text-[11px] leading-4 text-slate-500">
                                     {{ $item['body'] }}
-                                </p>
-                            @endif
-
-                            <p class="mt-1 text-[10px] font-medium text-slate-400">
-                                {{ $item['time'] }}
-                            </p>
-                        </div>
-                    </a>
+                                </span>
+                                <span class="mt-1 block text-[10px] font-medium text-slate-400">
+                                    {{ $item['created_at']->diffForHumans() }}
+                                </span>
+                            </span>
+                        </button>
+                    </form>
                 @empty
                     <div class="px-6 py-10 text-center">
                         <div

@@ -5,10 +5,7 @@
     </button>
 
     <div class="ms-auto flex items-center gap-3">
-        <button type="button" title="{{ __('app.nav.notifications') }}"
-            class="flex size-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100">
-            <i class="fa-solid fa-bell" aria-hidden="true"></i>
-        </button>
+        <x-notifications-menu />
 
         <x-locale-switcher />
         <x-account-menu />

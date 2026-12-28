@@ -83,6 +83,7 @@ class RbacSeeder extends Seeder
             ['name' => 'Invoice Payments', 'slug' => 'invoice-payments', 'model' => InvoicePayment::class, 'description' => 'Record invoice payments', 'sort_order' => 270],
             ['name' => 'Patient Packages', 'slug' => 'patient-packages', 'model' => PatientPackage::class, 'description' => 'Assign and track treatment packages', 'sort_order' => 280],
             ['name' => 'Purchase Items', 'slug' => 'purchase-items', 'model' => PurchaseItem::class, 'description' => 'Purchase line items and inventory receipts', 'sort_order' => 290],
+            ['name' => 'Notifications', 'slug' => 'notifications', 'model' => PurchaseItem::class, 'description' => 'Purchase line items and inventory receipts', 'sort_order' => 290],
         ];
 
         $roleSuffixes = [

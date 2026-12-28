@@ -109,6 +109,10 @@ class StoreAppointmentRequestPOST extends FormRequest
                 'string',
                 'max:1000',
             ],
+            'is_insurance_patient' => [
+                'required',
+                'boolean',
+            ],
         ];
     }
 

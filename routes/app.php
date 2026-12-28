@@ -34,6 +34,8 @@ use App\Livewire\Patients\Care as PatientCare;
 use App\Models\AttendanceRecord;
 use App\Livewire\My\Attendance as MyAttendance;
 use App\Livewire\My\Profile as MyProfile;
+use App\Livewire\My\Notifications as MyNotifications;
+use App\Http\Controllers\NotificationController;
 use App\Models\Branch;
 use App\Models\Clinic;
 use App\Models\GalleryItem;
@@ -105,6 +107,11 @@ Route::get('/admin/menu-items', AdminMenuItems::class)->name('app.menu-items.ind
 // My account
 Route::get('/me/attendance', MyAttendance::class)->name('app.my.attendance');
 Route::get('/me/profile', MyProfile::class)->name('app.my.profile');
+Route::get('/notifications', MyNotifications::class)->name('notifications.index');
+Route::post('/notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
+Route::post('/notifications/{notification}/open', [NotificationController::class, 'open'])->name('notifications.open');
+Route::post('/notifications/{notification}/read', [NotificationController::class, 'read'])->name('notifications.read');
+Route::post('/notifications/{notification}/unread', [NotificationController::class, 'unread'])->name('notifications.unread');
 
 // Account
 Route::view('/change-password', 'auth.change-password')->name('password.change');

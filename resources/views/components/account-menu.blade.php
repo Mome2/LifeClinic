@@ -42,6 +42,12 @@
                 <div class="my-1 border-t border-slate-200/80"></div>
 
                 <div class="space-y-0.5 py-0.5">
+                    <a href="{{ route('notifications.index', ['locale' => app()->getLocale()]) }}"
+                        class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50 hover:text-[#102741] lg:text-sm">
+                        <i class="fa-solid fa-bell w-4 text-center text-slate-400" aria-hidden="true"></i>
+                        <span>{{ __('app.nav.notifications') }}</span>
+                    </a>
+
                     <a href="{{ route('password.change', ['locale' => app()->getLocale()]) }}"
                         class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50 hover:text-[#102741] lg:text-sm">
                         <i class="fa-solid fa-key w-4 text-center text-slate-400" aria-hidden="true"></i>

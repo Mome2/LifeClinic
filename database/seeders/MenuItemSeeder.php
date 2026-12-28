@@ -52,6 +52,7 @@ class MenuItemSeeder extends Seeder
         $me = $this->group('حسابي', 'My account', 'fa-solid fa-circle-user', 8);
         $this->item('app.my.attendance', 'حضوري وانصرافي', 'My attendance', null, 1, null, $me);
         $this->item('app.my.profile', 'ملفي الشخصي', 'My profile', null, 2, null, $me);
+        $this->item('notifications.index', 'جميع الاشعارات', 'All Notifications', null, 3, null, $me);
     }
 
     private function group(string $ar, string $en, string $icon, int $order): MenuItem
