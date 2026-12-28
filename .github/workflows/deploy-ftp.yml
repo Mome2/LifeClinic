@@ -47,54 +47,6 @@ jobs:
         run: |
           npm ci
           npm run build
-      - name: Generate database SQL artifacts
-        env:
-          APP_ENV: production
-          APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
-          DB_CONNECTION: mysql
-          DB_HOST: 127.0.0.1
-          DB_PORT: 3306
-          DB_DATABASE: lifeclinic
-          DB_USERNAME: root
-          DB_PASSWORD: ci-only-password
-        run: |
-          mkdir -p artifacts
-          MYSQL_PWD="$DB_PASSWORD" mysql \
-            --host="$DB_HOST" --port="$DB_PORT" --user="$DB_USERNAME" \
-            --execute="ALTER DATABASE lifeclinic CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
-          migration_files=""
-          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
-            before="${{ github.event.before }}"
-            if [[ -n "$before" && ! "$before" =~ ^0+$ ]]; then
-              modified="$(git diff --name-only --diff-filter=MRD "$before" "$GITHUB_SHA" -- 'database/migrations/*.php')"
-              if [[ -n "$modified" ]]; then
-                echo "::error::Do not edit applied migrations; add a new migration instead: $modified"
-                exit 1
-              fi
-              migration_files="$(git diff --name-only --diff-filter=A "$before" "$GITHUB_SHA" -- 'database/migrations/*.php')"
-            fi
-          fi
-          if [[ -n "$migration_files" ]]; then
-            mapfile -t files <<< "$migration_files"
-            mkdir -p "$RUNNER_TEMP/new-migrations"
-            for file in "${files[@]}"; do
-              mv "$file" "$RUNNER_TEMP/new-migrations/"
-            done
-            php artisan migrate --force
-            for file in "${files[@]}"; do
-              mv "$RUNNER_TEMP/new-migrations/$(basename "$file")" "$file"
-            done
-            php scripts/export-migration-sql.php "${files[@]}" > artifacts/database-migrations.sql
-          fi
-          php artisan migrate --force
-          MYSQL_PWD="$DB_PASSWORD" mysqldump \
-            --host="$DB_HOST" --port="$DB_PORT" --user="$DB_USERNAME" \
-            --default-character-set=utf8mb4 --column-statistics=0 --no-data --skip-comments \
-            --skip-add-locks --skip-add-drop-table "$DB_DATABASE" > artifacts/database-initial.sql
-          MYSQL_PWD="$DB_PASSWORD" mysqldump \
-            --host="$DB_HOST" --port="$DB_PORT" --user="$DB_USERNAME" \
-            --default-character-set=utf8mb4 --column-statistics=0 --no-create-info --skip-comments \
-            --skip-add-locks "$DB_DATABASE" migrations >> artifacts/database-initial.sql
       - name: Prepare FTP deployment directories
         run: |
           mkdir -p deploy/htdocs/storage deploy/LifeClinic
