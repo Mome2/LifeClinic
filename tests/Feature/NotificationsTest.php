@@ -50,7 +50,7 @@ test('notification read controls only update the signed-in user notification', f
     $payload = [
         'kind' => 'created',
         'resource_key' => 'app.notifications.resources.contact_messages',
-        'url' => '/en/app/contact-messages',
+        'route_name' => 'app.contact-messages.index',
     ];
 
     $user->notify(new SystemActivityNotification($payload));
@@ -70,7 +70,7 @@ test('notification read controls only update the signed-in user notification', f
     expect($user->unreadNotifications()->count())->toBe(1);
 
     $this->post(route('notifications.open', ['locale' => 'en', 'notification' => $notification->id]))
-        ->assertRedirect('/en/app/contact-messages');
+        ->assertRedirect(route('app.contact-messages.index', ['locale' => 'en']));
 
     expect($user->unreadNotifications()->count())->toBe(0);
 });

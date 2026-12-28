@@ -32,7 +32,9 @@ use App\Models\User;
 use App\Models\UserPreference;
 use App\Notifications\SystemActivityNotification;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 
 class NotifySystemUsers
 {
@@ -92,25 +94,21 @@ class NotifySystemUsers
 
         $data = [
             'kind' => $kind,
-            'resource_key' => 'app.notifications.resources.' . str_replace('-', '_', $resource['resource']),
-            'url' => route(
-                \Illuminate\Support\Facades\Route::has($resource['route']) ? $resource['route'] : 'app',
-                ['locale' => app()->getLocale()],
-                false,
-            ),
+            'resource_key' => 'app.notifications.resources.'.str_replace('-', '_', $resource['resource']),
+            'route_name' => Route::has($resource['route']) ? $resource['route'] : 'app',
         ];
 
         User::query()
             ->where('is_active', true)
             ->whereIn('id', $recipientIds->filter()->unique())
             ->get()
-            ->each(fn(User $user) => $user->notify(new SystemActivityNotification($data)));
+            ->each(fn (User $user) => $user->notify(new SystemActivityNotification($data)));
     }
 
     /**
-     * @return \Illuminate\Support\Collection<int, int>
+     * @return Collection<int, int>
      */
-    private function recipients(string $resource, mixed $branchId): \Illuminate\Support\Collection
+    private function recipients(string $resource, mixed $branchId): Collection
     {
         $userRoles = DB::table('user_roles as ur')
             ->join('roles as r', 'r.id', '=', 'ur.role_id')
