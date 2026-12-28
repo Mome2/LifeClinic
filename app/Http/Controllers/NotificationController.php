@@ -9,14 +9,14 @@ use Illuminate\Support\Facades\Route;
 
 class NotificationController extends Controller
 {
-    public function open(string $notification): RedirectResponse
+    public function open(string $local, string $notification): RedirectResponse
     {
         $item = $this->findNotification($notification);
         $item->markAsRead();
 
         $routeName = $item->data['route_name'] ?? $this->routeForResource($item);
         if (is_string($routeName) && Route::has($routeName)) {
-            return redirect()->route($routeName, ['locale' => app()->getLocale()]);
+            return redirect()->route($routeName, ['locale' => $local]);
         }
 
         $url = $item->data['url'] ?? null;
@@ -24,17 +24,17 @@ class NotificationController extends Controller
             return redirect()->to($url);
         }
 
-        return redirect()->route('notifications.index', ['locale' => app()->getLocale()]);
+        return redirect()->route('notifications.index', ['locale' => $local]);
     }
 
-    public function read(string $notification): RedirectResponse
+    public function read(string $local, string $notification): RedirectResponse
     {
         $this->findNotification($notification)->markAsRead();
 
         return back();
     }
 
-    public function unread(string $notification): RedirectResponse
+    public function unread(string $local, string $notification): RedirectResponse
     {
         $this->findNotification($notification)->markAsUnread();
 
@@ -61,7 +61,7 @@ class NotificationController extends Controller
         }
 
         foreach (NotifySystemUsers::RESOURCES as $resource) {
-            if ($resourceKey === 'app.notifications.resources.'.str_replace('-', '_', $resource['resource'])) {
+            if ($resourceKey === 'app.notifications.resources.' . str_replace('-', '_', $resource['resource'])) {
                 return Route::has($resource['route']) ? $resource['route'] : 'app';
             }
         }
