@@ -6,7 +6,6 @@ use App\Enums\Gender;
 use App\Livewire\CrudPage;
 use App\Models\Branch;
 use App\Models\Patient;
-use App\Models\PrebuiltCondition;
 use App\Models\PatientVisit;
 use Illuminate\Database\Eloquent\Model;
 use Livewire\Attributes\Layout;

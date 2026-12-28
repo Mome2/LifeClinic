@@ -18,7 +18,6 @@ return new class extends Migration
             $table->date('date_of_birth');
             $table->string('address', 255)->nullable();
             $table->string('job_title', 50)->nullable();
-            $table->foreignId('condition_id')->nullable()->constrained('prebuilt_conditions');
             $table->string('medical_condition', 255)->nullable();
             $table->json('medical_procedures')->nullable();
             $table->string('current_medications', 255)->nullable();
